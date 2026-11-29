@@ -1,7 +1,9 @@
+from datetime import datetime
+
 import numpy as np
 import pandas as pd
 
-from apocalipse_numerico.dados import ANO_BASE, carregar_dados_mmq, deslocar_tempo, positivar
+from apocalipse_numerico.dados import ANO_BASE, PASTA_DADOS, carregar_dados_mmq, deslocar_tempo, positivar
 from apocalipse_numerico.mmq import (
     coef_exponencial,
     coef_geometrica,
@@ -15,6 +17,7 @@ from apocalipse_numerico.mmq import (
     logaritmica,
     potencia,
     quadratica,
+    r2
 )
 
 # nome_do_metodo: modelo, funcao_de_ajuste, se_retorna_ln(y)
@@ -41,25 +44,51 @@ def _ajusta(x: np.ndarray, y: np.ndarray, y_pos: np.ndarray) -> dict[str, tuple[
     return resultados
 
 
+PASTA_LOGS = PASTA_DADOS / "logs"
+
+
+def _resumo(nome: str, y: np.ndarray, resultados: dict) -> str:
+    """Tabela-resumo por modelo: erro médio absoluto, coeficientes e R²."""
+    linhas = [
+        f"\n=== {nome} — resumo ===",
+        f"{'modelo':<12} {'erro médio abs (Gt)':>20} {'r^2':>10}   coeficientes",
+    ]
+    for modelo, (coefs, previsto) in resultados.items():
+        erro_medio = np.mean(np.abs(previsto - y))
+        coefs_txt = ", ".join(f"{c:.6g}" for c in coefs)
+        linhas.append(f"{modelo:<12} {erro_medio:>20.2f} {r2(previsto, y):>10.6f}   {coefs_txt}")
+    return "\n".join(linhas)
+
+
+def _tabela(nome: str, df: pd.DataFrame, y: np.ndarray, resultados: dict) -> str:
+    """Tabela completa com g(x) e erro de cada modelo em todos os pontos."""
+    colunas = {("ano", ""): df["time"].to_numpy(), ("real", ""): y}
+    for modelo, (_, previsto) in resultados.items():
+        colunas[(modelo, "g(x)")] = previsto
+        colunas[(modelo, "erro")] = previsto - y
+    tabela = pd.DataFrame(colunas).to_string(index=False, float_format=lambda v: f"{v:.2f}")
+    cabecalho = (
+        f"\n=== {nome} — g(x) e erro (g(x) - real) em todos os {len(y)} pontos "
+        f"(Gt, ANO_BASE = {ANO_BASE}) ==="
+    )
+    return f"{cabecalho}\n{tabela}"
+
+
 def main() -> None:
-    dados = carregar_dados_mmq()
-    pd.set_option("display.max_rows", None)
-    pd.set_option("display.width", 200)
+    PASTA_LOGS.mkdir(parents=True, exist_ok=True)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    caminho_log = PASTA_LOGS / f"execucao_{timestamp}.txt"
 
-    for nome, df in dados.items():
-        x = deslocar_tempo(df["time"].to_numpy())  # t = ano - ANO_BASE
-        y = df["mass (gt)"].to_numpy()
-        y_pos = positivar(y)  # dataset transformado para os modelos em ln(y)
-        resultados = _ajusta(x, y, y_pos)
+    with open(caminho_log, "w", encoding="utf-8") as log:
+        for nome, df in carregar_dados_mmq().items():
+            x = deslocar_tempo(df["time"].to_numpy())  # t = ano - ANO_BASE
+            y = df["mass (gt)"].to_numpy()
+            y_pos = positivar(y)  # dataset transformado para os modelos em ln(y)
+            resultados = _ajusta(x, y, y_pos)
 
-        print(f"\n=== {nome} — g(x) e erro (g(x) - real) em todos os {len(x)} pontos (Gt, ANO_BASE = {ANO_BASE}) ===")
-        colunas = {("ano", ""): df["time"].to_numpy(), ("real", ""): y}
-        for modelo, (_, previsto) in resultados.items():
-            colunas[(modelo, "g(x)")] = previsto
-            colunas[(modelo, "erro")] = previsto - y
-        tabela = pd.DataFrame(colunas)
-        print(tabela.to_string(index=False, float_format=lambda v: f"{v:.2f}"))
+            resumo = _resumo(nome, y, resultados)
+            print(resumo)
+            log.write(_tabela(nome, df, y, resultados) + "\n")
+            log.write(resumo + "\n")
 
-        print(f"\n=== {nome} — coeficientes ===")
-        for modelo, (coefs, _) in resultados.items():
-            print(f"{modelo:<12} " + ", ".join(f"{c:.6g}" for c in coefs))
+    print(f"\nTabela completa salva em {caminho_log}")

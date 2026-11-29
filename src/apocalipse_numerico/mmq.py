@@ -85,3 +85,13 @@ def coef_quadratica(x: np.ndarray, y: np.ndarray) -> tuple[float, float, float]:
 
     a, b, c = gauss_elim(m_a, m_b)
     return float(a), float(b), float(c)
+
+def sq_res(g_x: np.ndarray, y: np.ndarray) -> float:
+    return np.sum(np.pow(y - g_x, 2))
+
+def sq_tot(y: np.ndarray) -> float:
+    return np.sum(np.pow(y - y.mean(), 2))
+
+def r2(g_x: np.ndarray, y: np.ndarray) -> float:
+    """Cálculo da precisão da regressão com base na métrica do R^2. A fórmula usada é a 1 - SQRes / SQTot"""
+    return 1 - sq_res(g_x, y) / sq_tot(y)

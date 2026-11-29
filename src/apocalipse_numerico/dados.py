@@ -10,7 +10,7 @@ EPSILON_Y = 1e-2
 # com o modelo da potência. 
 ANO_BASE = 1972
 
-PASTA_ASSETS = Path(__file__).resolve().parents[2] / "assets"
+PASTA_DADOS = Path(__file__).resolve().parents[2] / "data"
 
 COLUNAS = ["time", "mass (gt)", "uncertainty (gt)"]
 
@@ -20,7 +20,7 @@ ARQUIVOS = {
 }
 
 
-def carregar_dados_mmq(pasta_origem: Path | str = PASTA_ASSETS) -> dict[str, pd.DataFrame]:
+def carregar_dados_mmq(pasta_origem: Path | str = PASTA_DADOS) -> dict[str, pd.DataFrame]:
     pasta_origem = Path(pasta_origem)
     datasets = {}
 
