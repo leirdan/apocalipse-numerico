@@ -19,7 +19,6 @@ ARQUIVOS = {
     "greenland": "greenland_mass_200204_202609.txt",
 }
 
-
 def carregar_dados_mmq(pasta_origem: Path | str = PASTA_DADOS) -> dict[str, pd.DataFrame]:
     pasta_origem = Path(pasta_origem)
     datasets = {}
@@ -34,6 +33,9 @@ def carregar_dados_mmq(pasta_origem: Path | str = PASTA_DADOS) -> dict[str, pd.D
                 names=COLUNAS,
                 header=None,
             )
+            # colunas adicionais para preservar a informação original
+            df["t"] = deslocar_tempo(df["time"].to_numpy())  # t = ano - ANO_BASE
+            df["mass_pos"] = positivar(df["mass (gt)"].to_numpy())  # y > 0 para os modelos em ln(y)
             datasets[nome] = df
             print(f"Dados de '{nome}' carregados com sucesso! Total de linhas: {len(df)}")
         else:

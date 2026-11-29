@@ -3,7 +3,7 @@ from datetime import datetime
 import numpy as np
 import pandas as pd
 
-from apocalipse_numerico.dados import ANO_BASE, PASTA_DADOS, carregar_dados_mmq, deslocar_tempo, positivar
+from apocalipse_numerico.dados import ANO_BASE, PASTA_DADOS, carregar_dados_mmq
 from apocalipse_numerico.mmq import (
     coef_exponencial,
     coef_geometrica,
@@ -81,10 +81,8 @@ def main() -> None:
 
     with open(caminho_log, "w", encoding="utf-8") as log:
         for nome, df in carregar_dados_mmq().items():
-            x = deslocar_tempo(df["time"].to_numpy())  # t = ano - ANO_BASE
             y = df["mass (gt)"].to_numpy()
-            y_pos = positivar(y)  # dataset transformado para os modelos em ln(y)
-            resultados = _ajusta(x, y, y_pos)
+            resultados = _ajusta(df["t"].to_numpy(), y, df["mass_pos"].to_numpy())
 
             resumo = _resumo(nome, y, resultados)
             print(resumo)
