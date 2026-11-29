@@ -1,4 +1,5 @@
 import numpy as np
+import pandas as pd
 
 from apocalipse_numerico.dados import ANO_BASE, carregar_dados_mmq, deslocar_tempo, positivar
 from apocalipse_numerico.mmq import (
@@ -26,28 +27,39 @@ MODELOS = {
     "geometrica": (geometrica, coef_geometrica, True),
 }
 
-def _imprime(rotulo: str, coefs: tuple[float, ...], previsto: float, y_final: float) -> None:
-    texto_coefs = ", ".join(f"{c:.6g}" for c in coefs)
-    print(f"{rotulo:<24} {texto_coefs:<44} {previsto:>14.2f} {previsto - y_final:>11.2f}")
+def _ajusta(x: np.ndarray, y: np.ndarray, y_pos: np.ndarray) -> dict[str, tuple[tuple[float, ...], np.ndarray]]:
+    """Ajusta cada modelo e o aplica em todos os pontos x. Devolve {modelo: (coeficientes, previstos)}."""
+    resultados = {}
+    for modelo, (funcao, coef, em_log) in MODELOS.items():
+        if em_log:
+            coefs = coef(x, y_pos)
+            previsto = -np.exp(funcao(x, *coefs))  # ln|y| -> y, com o sinal da massa
+        else:
+            coefs = coef(x, y)
+            previsto = funcao(x, *coefs)
+        resultados[modelo] = (coefs, previsto)
+    return resultados
 
 
 def main() -> None:
     dados = carregar_dados_mmq()
+    pd.set_option("display.max_rows", None)
+    pd.set_option("display.width", 200)
 
     for nome, df in dados.items():
         x = deslocar_tempo(df["time"].to_numpy())  # t = ano - ANO_BASE
         y = df["mass (gt)"].to_numpy()
         y_pos = positivar(y)  # dataset transformado para os modelos em ln(y)
-        ultimo = df.iloc[-1]
-        x_final, y_final = deslocar_tempo(np.float64(ultimo["time"])), ultimo["mass (gt)"]
+        resultados = _ajusta(x, y, y_pos)
 
-        print(f"\n=== {nome} — último ponto: t = {x_final:.2f} ({x_final + ANO_BASE:.2f}), massa real = {y_final:.2f} Gt ===")
-        print(f"{'modelo':<24} {'coeficientes':<44} {'previsto (Gt)':>14} {'erro (Gt)':>11}")
-        for modelo, (funcao, coef, em_log) in MODELOS.items():
-            if em_log:
-                coefs = coef(x, y_pos)
-                previsto = -np.exp(funcao(x_final, *coefs))  # ln|y| -> y, com o sinal da massa
-            else:
-                coefs = coef(x, y)
-                previsto = funcao(x_final, *coefs)
-            _imprime(modelo, coefs, float(previsto), y_final)
+        print(f"\n=== {nome} — g(x) e erro (g(x) - real) em todos os {len(x)} pontos (Gt, ANO_BASE = {ANO_BASE}) ===")
+        colunas = {("ano", ""): df["time"].to_numpy(), ("real", ""): y}
+        for modelo, (_, previsto) in resultados.items():
+            colunas[(modelo, "g(x)")] = previsto
+            colunas[(modelo, "erro")] = previsto - y
+        tabela = pd.DataFrame(colunas)
+        print(tabela.to_string(index=False, float_format=lambda v: f"{v:.2f}"))
+
+        print(f"\n=== {nome} — coeficientes ===")
+        for modelo, (coefs, _) in resultados.items():
+            print(f"{modelo:<12} " + ", ".join(f"{c:.6g}" for c in coefs))
