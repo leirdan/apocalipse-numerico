@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RELÓGIO DO COLAPSO POLAR</title>
+  <link rel="icon" type="image/png" href="./assets/Red_stylized_fist.svg" />
+
+  <!-- Google Fonts: Anton, Oswald, Space Mono e Work Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F4EFE6',
+            cardpaper: '#FBF8F1',
+            posterRed: '#D9381E',
+            starRed: '#C9191E',
+            goldYellow: '#F4C414',
+            ink: '#14110F',
+            forestGreen: '#1D6F3D'
+          },
+          fontFamily: {
+            poster: ['Anton', 'Oswald', 'sans-serif'],
+            condensed: ['Oswald', 'sans-serif'],
+            editorial: ['Work Sans', 'sans-serif'],
+            mono: ['Space Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       ESTÉTICA SERIGRAFIA, RISOGRAPH & MOVIMENTOS POPULARES
+       ========================================================================= */
+    :root {
+      --paper-base: #F4EFE6;
+      --paper-card: #FBF8F1;
+      --poster-red: #D9381E;
+      --star-red: #C9191E;
+      --gold-yellow: #F4C414;
+      --ink-black: #14110F;
+      --forest-green: #1D6F3D;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0px !important; /* Cortes retos de guilhotina e prensa gráfica */
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper-base);
+      color: var(--ink-black);
+    }
+
+    body {
+      background-color: var(--paper-base);
+      color: var(--ink-black);
+      font-family: 'Work Sans', sans-serif;
+      overflow-x: hidden;
+      /* Retícula discreta de risografia / impressão offset sobre papel off-white */
+      background-image:
+        radial-gradient(rgba(20, 17, 15, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(217, 56, 30, 0.05) 1px, transparent 0);
+      background-size: 18px 18px, 36px 36px;
+      background-position: 0 0, 9px 9px;
+    }
+
+    /* Títulos: espaçamento de linha seguro para destaques inline com borda/padding */
+    h1, h2, h3, blockquote { overflow-wrap: anywhere; }
+    h1 span, h2 span, blockquote span {
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      line-height: 1;
+    }
+
+    /* Camada fixa sutil de grão de papel reciclado via SVG filter */
+    .paper-grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.055;
+      filter: url(#svg-paper-grain);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sombras Sólidas Deslocadas de Prensa Tipográfica (5px 5px 0px #14110F) */
+    .press-shadow {
+      box-shadow: 5px 5px 0px #14110F;
+    }
+
+    .press-shadow-lg {
+      box-shadow: 6px 6px 0px #14110F;
+    }
+
+    /* Borda Grossa em Preto Tinta */
+    .ink-border {
+      border: 3px solid #14110F;
+    }
+
+    /* Botão Estilo Carimbo que Afunda ao Clicar */
+    .stamp-btn {
+      border: 3px solid #14110F;
+      box-shadow: 4px 4px 0px #14110F;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+    }
+
+    .stamp-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px #14110F;
+    }
+
+    .stamp-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #14110F;
+    }
+
+    /* Selos / Adesivos Lambe-Lambe Inclinados */
+    .sticker-tilt-left {
+      transform: rotate(-1.5deg);
+    }
+
+    .sticker-tilt-right {
+      transform: rotate(1.5deg);
+    }
+
+    /* Faixa Superior Contínua Estilo Boletim de Agitação */
+    .agitation-ticker {
+      width: 100%;
+      overflow: hidden;
+      background-color: #14110F;
+      color: #F4C414;
+      border-bottom: 3px solid #D9381E;
+    }
+
+    .agitation-track {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 30s linear infinite;
+    }
+
+    .agitation-ticker:hover .agitation-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Pulso do Indicador de Alerta */
+    @keyframes siren-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+
+    .siren-dot {
+      animation: siren-pulse 1.1s infinite ease-in-out;
+    }
+
+    /* Hachura Diagonal de Xilogravura / Cartaz */
+    .woodcut-stripe {
+      background: repeating-linear-gradient(
+        -45deg,
+        #14110F,
+        #14110F 8px,
+        #F4C414 8px,
+        #F4C414 16px
+      );
+    }
+
+    .woodcut-stripe-red {
+      background: repeating-linear-gradient(
+        -45deg,
+        #D9381E,
+        #D9381E 8px,
+        #14110F 8px,
+        #14110F 16px
+      );
+    }
+
+    /* Retícula Halftone de Serigrafia para Blocos de Destaque */
+    .halftone-bg {
+      background-image: radial-gradient(rgba(20, 17, 15, 0.18) 1.4px, transparent 0);
+      background-size: 8px 8px;
+    }
+
+    /* Slider Estilizado de Prensa Gráfica */
+    input[type="range"].zine-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      background: #F4EFE6;
+      border: 3px solid #14110F;
+      outline: none;
+    }
+
+    input[type="range"].zine-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 26px;
+      background: #D9381E;
+      border: 3px solid #14110F;
+      box-shadow: 2px 2px 0px #14110F;
+      cursor: pointer;
+    }
+
+    input[type="range"].zine-slider::-moz-range-thumb {
+      width: 22px;
+      height: 26px;
+      background: #D9381E;
+      border: 3px solid #14110F;
+      box-shadow: 2px 2px 0px #14110F;
+      cursor: pointer;
+    }
+
+    /* Barra de Rolagem */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4EFE6;
+      border-left: 2px solid #14110F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #14110F;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D9381E;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-posterRed selection:text-cardpaper">
+
+  <!-- ======================================================================= -->
+  <!-- 1. FAIXA SUPERIOR COMPACTA (TICKER + HEADER COM ESTRELA & LINKS RÁPIDOS) -->
+  <!-- ======================================================================= -->
+  <div class="agitation-ticker py-1.5 z-50 sticky top-0 select-none">
+    <div class="agitation-track font-mono font-bold text-[11px] sm:text-xs tracking-wider uppercase items-center">
+      <span class="inline-flex items-center gap-2 mx-6">
+        <span class="w-2 h-2 bg-posterRed inline-block siren-dot border border-goldYellow"></span>
+        ALERTA DE DEGELO POLAR // CONTAGEM REGRESSIVA PARA O DIA X // MÉTODO DOS MÍNIMOS QUADRADOS (MMQ)
+      </span>
+      <span class="mx-4 text-posterRed font-bold">&#9733;</span>
+      <span class="mx-6 text-cardpaper">
+        CONGELEM O LUCRO, NÃO AS CALOTAS // CIÊNCIA INSURGENTE &amp; LUTA DO SUL GLOBAL
+      </span>
+      <span class="mx-4 text-posterRed font-bold">&#9733;</span>
+      <span class="inline-flex items-center gap-2 mx-6">
+        <span class="w-2 h-2 bg-posterRed inline-block siren-dot border border-goldYellow"></span>
+        ALERTA DE DEGELO POLAR // CONTAGEM REGRESSIVA PARA O DIA X // MÉTODO DOS MÍNIMOS QUADRADOS (MMQ)
+      </span>
+      <span class="mx-4 text-posterRed font-bold">&#9733;</span>
+      <span class="mx-6 text-cardpaper">
+        CONGELEM O LUCRO, NÃO AS CALOTAS // CIÊNCIA INSURGENTE &amp; LUTA DO SUL GLOBAL
+      </span>
+      <span class="mx-4 text-posterRed font-bold">&#9733;</span>
+    </div>
+  </div>
+
+  <header class="border-b-3 border-ink bg-cardpaper relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- Emblema Estrela Vermelha + Punho Erguido + Título Compacto -->
+      <div class="flex items-center gap-3.5">
+        <!-- SVG Autoral: Estrela Vermelha (#C9191E) com Punho Erguido recortado em negativo off-white e contorno preto -->
+        <div class="w-14 h-14 sm:w-16 sm:h-16 bg-cardpaper ink-border press-shadow p-1 shrink-0 flex items-center justify-center sticker-tilt-left">
+          <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Estrela Vermelha com Punho Erguido">
+            <polygon
+              points="60,4 74,42 115,43 82,67 94,107 60,83 26,107 38,67 5,43 46,42"
+              fill="#C9191E"
+              stroke="#14110F"
+              stroke-width="3.2"
+              stroke-linejoin="miter"
+            />
+            <!-- Punho Erguido recortado em negativo off-white (#FBF8F1) e contorno preto -->
+            <g fill="#FBF8F1" stroke="#14110F" stroke-width="2.4" stroke-linejoin="miter">
+              <path d="M47,104 L46,78 L37,65 L44,46 L74,52 L75,74 L70,84 L70,104 Z" />
+              <rect x="44" y="42" width="9" height="14" rx="1" transform="rotate(-12 48 49)" />
+              <rect x="52" y="44" width="9" height="15" rx="1" transform="rotate(-8 56 51)" />
+              <rect x="60" y="47" width="8.5" height="15" rx="1" transform="rotate(-4 64 54)" />
+              <rect x="68" y="51" width="8" height="14" rx="1" transform="rotate(2 72 58)" />
+              <path d="M43,58 L62,62 L61,70 L42,66 Z" />
+              <path d="M47,68 L64,74 L61,81" fill="none" stroke="#14110F" stroke-width="2.4" />
+            </g>
+          </svg>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+            <span class="bg-starRed text-cardpaper font-mono text-[10px] font-bold px-2 py-0.5 uppercase tracking-widest border-2 border-ink">
+              &#9733; OBSERVATÓRIO DO DEGELO POLAR
+            </span>
+            <span id="header-institution-badge" class="bg-goldYellow text-ink font-mono text-[10px] font-bold px-2 py-0.5 uppercase tracking-wider border-2 border-ink">
+              UNIVERSIDADE FEDERAL &bull; CÁLCULO NUMÉRICO (MMQ)
+            </span>
+          </div>
+
+          <h1 class="font-poster text-2xl sm:text-4xl text-ink uppercase tracking-tight leading-[1.2] mt-2">
+            RELÓGIO DO <span class="text-posterRed underline decoration-ink decoration-3">COLAPSO DAS CALOTAS POLARES</span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- Links Rápidos & Ações -->
+      <nav aria-label="Navegação rápida" class="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase">
+        <a href="#relogio-dia-x" class="px-2.5 py-1.5 bg-paper border-2 border-ink hover:bg-goldYellow transition-colors">
+01. RELÓGIO
+        </a>
+        <a href="#manifesto-degelo" class="px-2.5 py-1.5 bg-paper border-2 border-ink hover:bg-goldYellow transition-colors">
+02. MANIFESTO
+        </a>
+        <a href="#graficos-mmq" class="px-2.5 py-1.5 bg-paper border-2 border-ink hover:bg-goldYellow transition-colors">
+03. GRÁFICOS MMQ
+        </a>
+        <a href="#laboratorio-csv" class="px-2.5 py-1.5 bg-paper border-2 border-ink hover:bg-goldYellow transition-colors">
+04. CSV &amp; PYTHON
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- CONTEÚDO PRINCIPAL — ORDEM VERTICAL OBRIGATÓRIA                         -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-7">
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION COM O RELÓGIO REGRESSIVO (ÁREA VERMELHA ENXUTA!)      -->
+    <!-- ===================================================================== -->
+    <section id="relogio-dia-x" aria-labelledby="hero-clock-title" class="bg-posterRed ink-border press-shadow-lg p-3 sm:p-4 halftone-bg relative overflow-hidden">
+      <div class="hidden sm:flex items-center justify-center absolute right-3 top-3 bottom-3 w-44 md:w-52 lg:w-60 pointer-events-none select-none z-10" aria-hidden="true">
+        <img
+          src="./assets/planeta-derretendo.png"
+          alt="Ilustração do planeta terra derretendo"
+          class="w-full h-full object-contain bg-cardpaper ink-border p-1.5 shadow-[4px_4px_0px_#14110F]"
+        />
+      </div>
+
+      <!-- Conteúdo Compacto do Relógio e dos 4 Cards de Telemetria -->
+      <div class="relative z-10 md:pr-52 lg:pr-60 space-y-3">
+        <!-- Linha Superior Enxuta do Relógio -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-ink text-cardpaper px-3 py-1.5 border-2 border-ink">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 bg-goldYellow inline-block siren-dot"></span>
+            <span id="hero-clock-title" class="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider text-goldYellow">
+              CONTAGEM REGRESSIVA // TEMPO RESTANTE ATÉ O DIA X DO DEGELO
+            </span>
+          </div>
+        </div>
+
+        <!-- Blocos do Relógio Regressivo (Compactos e de Alto Contraste) -->
+        <div class="grid grid-cols-5 gap-2 sm:gap-2.5">
+          <!-- ANOS -->
+          <div class="bg-ink text-goldYellow ink-border p-2 sm:p-3 flex flex-col justify-between shadow-[3px_3px_0px_#F4C414]">
+            <span class="font-mono text-[9px] sm:text-[11px] font-bold uppercase tracking-normal sm:tracking-wider text-cardpaper border-b border-cardpaper/25 pb-0.5">
+              ANOS
+            </span>
+            <div id="clock-years" class="font-poster text-3xl sm:text-5xl lg:text-6xl leading-none tabular-nums my-1 text-goldYellow">
+              00
+            </div>
+          </div>
+
+          <!-- DIAS -->
+          <div class="bg-ink text-goldYellow ink-border p-2 sm:p-3 flex flex-col justify-between shadow-[3px_3px_0px_#F4C414]">
+            <span class="font-mono text-[9px] sm:text-[11px] font-bold uppercase tracking-normal sm:tracking-wider text-cardpaper border-b border-cardpaper/25 pb-0.5">
+              DIAS
+            </span>
+            <div id="clock-days" class="font-poster text-3xl sm:text-5xl lg:text-6xl leading-none tabular-nums my-1 text-goldYellow">
+              000
+            </div>
+          </div>
+
+          <!-- HORAS -->
+          <div class="bg-cardpaper text-ink ink-border p-2 sm:p-3 flex flex-col justify-between shadow-[3px_3px_0px_#14110F]">
+            <span class="font-mono text-[9px] sm:text-[11px] font-bold uppercase tracking-normal sm:tracking-wider text-posterRed border-b-2 border-ink pb-0.5">
+              HORAS
+            </span>
+            <div id="clock-hours" class="font-poster text-3xl sm:text-5xl lg:text-6xl leading-none tabular-nums my-1 text-ink">
+              00
+            </div>
+          </div>
+
+          <!-- MINUTOS -->
+          <div class="bg-cardpaper text-ink ink-border p-2 sm:p-3 flex flex-col justify-between shadow-[3px_3px_0px_#14110F]">
+            <span class="font-mono text-[9px] sm:text-[11px] font-bold uppercase tracking-normal sm:tracking-wider text-posterRed border-b-2 border-ink pb-0.5">
+              MINUTOS
+            </span>
+            <div id="clock-minutes" class="font-poster text-3xl sm:text-5xl lg:text-6xl leading-none tabular-nums my-1 text-ink">
+              00
+            </div>
+          </div>
+
+          <!-- SEGUNDOS -->
+          <div class="bg-goldYellow text-ink ink-border p-2 sm:p-3 flex flex-col justify-between shadow-[3px_3px_0px_#14110F]">
+            <span class="font-mono text-[9px] sm:text-[11px] font-bold uppercase tracking-normal sm:tracking-wider text-ink border-b-2 border-ink pb-0.5">
+              SEGUNDOS
+            </span>
+            <div id="clock-seconds" class="font-poster text-3xl sm:text-5xl lg:text-6xl leading-none tabular-nums my-1 text-starRed">
+              00
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Cards Enxutos de Telemetria na Base Compacta do Hero -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <!-- (a) Data Crítica / Dia X -->
+          <div class="bg-cardpaper ink-border p-2.5 shadow-[3px_3px_0px_#14110F] flex flex-col justify-between">
+            <span class="font-mono text-[10px] font-bold uppercase text-posterRed">
+              (A) DATA CRÍTICA // DIA X
+            </span>
+            <p id="card-dia-x" class="font-poster text-lg sm:text-xl text-ink uppercase tracking-wide leading-tight my-1">
+              14 DE AGOSTO DE 2068
+            </p>
+          </div>
+
+          <!-- (b) Variável Monitorada -->
+          <div class="bg-cardpaper ink-border p-2.5 shadow-[3px_3px_0px_#14110F] flex flex-col justify-between">
+            <span class="font-mono text-[10px] font-bold uppercase text-forestGreen">
+              (B) VARIÁVEL MONITORADA
+            </span>
+            <p id="card-variable" class="font-editorial font-bold text-xs sm:text-sm text-ink leading-snug my-1">
+              Extensão Mínima do Gelo Marinho Ártico (milhões de km²)
+            </p>
+          </div>
+
+          <!-- (c) Limiar Crítico -->
+          <div class="bg-goldYellow ink-border p-2.5 shadow-[3px_3px_0px_#14110F] flex flex-col justify-between">
+            <span class="font-mono text-[10px] font-bold uppercase text-ink">
+              (C) LIMIAR CRÍTICO DE COLAPSO
+            </span>
+            <p id="card-threshold" class="font-poster text-xl sm:text-2xl text-starRed tabular-nums leading-tight my-1">
+              1.00 milhões de km²
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. MANIFESTO DA EQUIPE — LOGO ABAIXO DO RELÓGIO (DEGELO POLAR)        -->
+    <!-- ===================================================================== -->
+    <section id="manifesto-degelo" aria-labelledby="manifesto-heading" class="ink-border press-shadow-lg bg-paper overflow-hidden">
+      <!-- Faixa de Xilogravura -->
+      <div class="h-2.5 w-full woodcut-stripe border-b-3 border-ink"></div>
+
+      <!-- Cabeçalho do Manifesto -->
+      <div class="bg-cardpaper px-5 sm:px-7 py-5 border-b-3 border-ink">
+        <div>
+          <span class="bg-starRed text-cardpaper font-mono text-[11px] font-bold px-2.5 py-0.5 uppercase tracking-widest border-2 border-ink inline-block mb-4 sticker-tilt-left">
+            &#9733; UM MANIFESTO DA EQUIPE ECOLOGIA COM LUTA DE CLASSE
+          </span>
+          <h2 id="manifesto-heading" class="font-poster text-ink uppercase tracking-tight leading-[1.3] sm:whitespace-nowrap" style="font-size:clamp(2rem,5.2vw,3.75rem)">
+            <span class="sr-only">Manifesto pelo </span>Congelem o <span class="bg-goldYellow px-2 border-2 border-ink">lucro</span>, não as <span class="text-starRed">calotas</span>
+          </h2>
+          <p class="mt-4 inline-block border-l-8 border-starRed pl-3 font-poster text-lg sm:text-2xl text-ink/90 uppercase tracking-wide leading-snug">
+            O degelo polar e a luta do Sul Global
+          </p>
+        </div>
+      </div>
+
+      <!-- Grid Assimétrico Estilo Jornal de Luta / Lambe-Lambe -->
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Coluna Esquerda (4 cols): Bloco Vermelho/Amarelo com Estrela + Punho e Ficha da Equipe -->
+        <div class="lg:col-span-4 bg-goldYellow border-b-3 lg:border-b-0 lg:border-r-3 border-ink p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3.5 mb-4">
+              <!-- Estrela Vermelha + Punho Erguido -->
+              <div class="w-16 h-16 bg-cardpaper ink-border press-shadow p-1 shrink-0 sticker-tilt-right">
+                <svg viewBox="0 0 120 120" class="w-full h-full" aria-hidden="true">
+                  <polygon
+                    points="60,4 74,42 115,43 82,67 94,107 60,83 26,107 38,67 5,43 46,42"
+                    fill="#C9191E"
+                    stroke="#14110F"
+                    stroke-width="3.2"
+                  />
+                  <g fill="#FBF8F1" stroke="#14110F" stroke-width="2.4">
+                    <path d="M47,104 L46,78 L37,65 L44,46 L74,52 L75,74 L70,84 L70,104 Z" />
+                    <rect x="44" y="42" width="9" height="14" rx="1" transform="rotate(-12 48 49)" />
+                    <rect x="52" y="44" width="9" height="15" rx="1" transform="rotate(-8 56 51)" />
+                    <rect x="60" y="47" width="8.5" height="15" rx="1" transform="rotate(-4 64 54)" />
+                    <rect x="68" y="51" width="8" height="14" rx="1" transform="rotate(2 72 58)" />
+                    <path d="M43,58 L62,62 L61,70 L42,66 Z" />
+                  </g>
+                </svg>
+              </div>
+              <span class="bg-ink text-goldYellow font-mono text-[11px] font-bold px-2.5 py-1 uppercase leading-snug">
+                ALBEDO EM COLAPSO &bull; MAR EM ELEVAÇÃO
+              </span>
+            </div>
+
+            <blockquote class="font-poster text-xl sm:text-2xl text-ink uppercase leading-[1.4]">
+              &ldquo;QUANDO O GELO POLAR DERRETE PARA ALIMENTAR OS MONOPÓLIOS FÓSSEIS, SÃO AS <span class="bg-starRed text-cardpaper px-1.5 py-0.2 border border-ink">PERIFERIAS COSTEIRAS</span> DO SUL GLOBAL QUE AFUNDAM PRIMEIRO!&rdquo;
+            </blockquote>
+
+            <p class="font-editorial font-medium text-xs sm:text-sm text-ink/90 mt-3 leading-relaxed">
+              A perda do efeito albedo acelera o aquecimento oceânico, desestabiliza correntes marinhas e eleva o nível do mar sobre manguezais, palafitas e cidades litorâneas do Brasil.
+            </p>
+          </div>
+
+          <!-- Ficha da Equipe & Disciplina -->
+          <div class="mt-6 bg-cardpaper ink-border press-shadow p-3.5 font-mono text-xs space-y-2">
+            <div>
+              <span class="block text-[10px] font-bold text-starRed uppercase">DISCIPLINA &amp; UNIVERSIDADE</span>
+              <span id="manifesto-institution-display" class="font-bold text-ink">
+                UNIVERSIDADE FEDERAL DO RIO GRANDE DO NORTE &bull; DIMAp
+              </span>
+            </div>
+            <div class="pt-2 border-t-2 border-ink/20">
+              <span class="block text-[10px] font-bold text-forestGreen uppercase">EQUIPE AUTORA</span>
+              <span id="manifesto-team-display" class="font-bold text-ink">
+                Ana Clara Silva, Bruno Oliveira, Mariana Costa, Pedro Henrique Lima
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita (8 cols): Os 3 Eixos Numerados do Manifesto -->
+        <div class="lg:col-span-8 divide-y-3 divide-ink bg-cardpaper">
+          <!-- EIXO 01 -->
+          <article class="p-5 sm:p-6">
+            <div class="inline-block bg-ink text-goldYellow font-poster text-base sm:text-lg uppercase tracking-wider px-3 py-1.5 mb-3 leading-tight sticker-tilt-left">
+              <span id="manifesto-title-1">01 // A CURVA DO DEGELO NÃO NEGOCIA</span>
+            </div>
+            <p id="manifesto-body-1" class="font-editorial text-sm sm:text-base text-ink leading-relaxed">
+              <!-- Preenchido via JS com interpolação dinâmica -->
+            </p>
+          </article>
+
+          <!-- EIXO 02 -->
+          <article class="p-5 sm:p-6 bg-paper">
+            <div class="inline-block bg-starRed text-cardpaper border-2 border-ink font-poster text-base sm:text-lg uppercase tracking-wider px-3 py-1.5 mb-3 leading-tight sticker-tilt-right">
+              <span id="manifesto-title-2">02 // DO ÁRTICO ÀS PERIFERIAS COSTEIRAS DO SUL GLOBAL</span>
+            </div>
+            <p id="manifesto-body-2" class="font-editorial text-sm sm:text-base text-ink leading-relaxed">
+              <!-- Preenchido via JS com interpolação dinâmica -->
+            </p>
+          </article>
+
+          <!-- EIXO 03 -->
+          <article class="p-5 sm:p-6">
+            <div class="inline-block bg-forestGreen text-cardpaper border-2 border-ink font-poster text-base sm:text-lg uppercase tracking-wider px-3 py-1.5 mb-3 leading-tight sticker-tilt-left">
+              <span id="manifesto-title-3">03 // CIÊNCIA INSURGENTE E TRANSIÇÃO ECOSSOCIALISTA</span>
+            </div>
+            <p id="manifesto-body-3" class="font-editorial text-sm sm:text-base text-ink leading-relaxed">
+              <!-- Preenchido via JS com interpolação dinâmica -->
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. GRÁFICOS CIENTÍFICOS DO MMQ (CHART.JS)                             -->
+    <!-- ===================================================================== -->
+    <section id="graficos-mmq" class="space-y-6">
+      <!-- GRÁFICO 1 (PRINCIPAL): SÉRIE HISTÓRICA + CURVA MMQ + LIMIAR CRÍTICO + ESTRELA NO DIA X -->
+      <div class="bg-cardpaper ink-border press-shadow-lg">
+        <div class="border-b-3 border-ink bg-paper px-5 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <span class="bg-ink text-goldYellow font-mono text-[11px] font-bold px-2 py-0.5 uppercase tracking-wider">
+              GRÁFICO 01 // REGRESSÃO MMQ &amp; INTERSEÇÃO DO DIA X
+            </span>
+            <h2 class="font-poster text-2xl sm:text-3xl text-ink uppercase tracking-wide mt-2 leading-tight">
+              TRAJETÓRIA DO DEGELO POLAR, PROJEÇÃO MMQ E PONTO DE COLAPSO (DIA X)
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 font-mono text-xs font-bold">
+            <span class="inline-flex items-center gap-2">
+              <span class="w-3.5 h-3.5 bg-ink inline-block border border-ink"></span>
+              <span>Observado (Satélite/CSV)</span>
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="w-5 h-1.5 bg-posterRed inline-block"></span>
+              <span class="text-posterRed">Curva MMQ (ŷ)</span>
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="w-5 h-0 border-t-3 border-dashed border-starRed inline-block"></span>
+              <span class="text-starRed">Limiar Crítico &amp; Estrela Dia X</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-6 bg-cardpaper">
+          <div class="relative w-full h-[360px] sm:h-[430px]">
+            <canvas id="mainMMQChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRÁFICO 2 (SECUNDÁRIO): RESÍDUOS & PAINEL TÉCNICO DE RIGOR NUMÉRICO -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 bg-cardpaper ink-border press-shadow flex flex-col">
+          <div class="border-b-3 border-ink bg-paper px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <span class="bg-forestGreen text-cardpaper font-mono text-[11px] font-bold px-2 py-0.5 uppercase border border-ink">
+                GRÁFICO 02 // ANÁLISE DE RESÍDUOS
+              </span>
+              <h3 class="font-poster text-2xl text-ink uppercase tracking-wide mt-1">
+                DESVIOS DO MODELO MMQ (eᵢ = yᵢ - ŷᵢ)
+              </h3>
+            </div>
+            <span class="font-mono text-xs font-bold bg-goldYellow px-2.5 py-1 border-2 border-ink">
+              &Sigma; eᵢ &approx; 0.0000
+            </span>
+          </div>
+
+          <div class="p-4 sm:p-6 flex-1 flex items-center bg-cardpaper">
+            <div class="relative w-full h-[250px] sm:h-[290px]">
+              <canvas id="residualsMMQChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel Técnico com Coeficientes, R², S_r, RMSE e Taxa Anual de Degelo -->
+        <div class="lg:col-span-4 bg-cardpaper ink-border press-shadow p-5 flex flex-col justify-between">
+          <div>
+            <span class="bg-starRed text-cardpaper font-mono text-[11px] font-bold px-2 py-0.5 uppercase border border-ink">
+              RIGOR NUMÉRICO
+            </span>
+            <h3 class="font-poster text-2xl text-ink uppercase tracking-wide mt-1.5 pb-2.5 border-b-3 border-ink">
+              MÉTRICAS &amp; TAXA DE DEGELO
+            </h3>
+
+            <dl class="mt-3.5 space-y-2 font-mono text-xs">
+              <div class="flex justify-between items-center py-1 border-b border-ink/15">
+                <dt class="font-bold text-ink/80" id="label-coef-a">Inclinação (a):</dt>
+                <dd id="val-coef-a" class="font-bold text-ink tabular-nums">-0.074200</dd>
+              </div>
+              <div class="flex justify-between items-center py-1 border-b border-ink/15">
+                <dt class="font-bold text-ink/80" id="label-coef-b">Intercepto (b):</dt>
+                <dd id="val-coef-b" class="font-bold text-ink tabular-nums">154.4800</dd>
+              </div>
+              <div id="row-coef-c" class="hidden justify-between items-center py-1 border-b border-ink/15">
+                <dt class="font-bold text-ink/80">Coeficiente (c):</dt>
+                <dd id="val-coef-c" class="font-bold text-ink tabular-nums">0.0000</dd>
+              </div>
+              <div class="flex justify-between items-center py-1 border-b border-ink/15 bg-goldYellow/35 px-1.5">
+                <dt class="font-bold text-ink">Taxa Anual de Variação:</dt>
+                <dd id="val-annual-rate" class="font-bold text-starRed tabular-nums">-0.0742 / ano</dd>
+              </div>
+              <div class="flex justify-between items-center py-1 border-b border-ink/15">
+                <dt class="font-bold text-ink/80">Determinação (R²):</dt>
+                <dd id="val-r2" class="font-bold text-forestGreen tabular-nums">0.8192 (81.92%)</dd>
+              </div>
+              <div class="flex justify-between items-center py-1 border-b border-ink/15">
+                <dt class="font-bold text-ink/80">Soma Quad. Resíduos (Sᵣ):</dt>
+                <dd id="val-ssr" class="font-bold text-ink tabular-nums">10.1620</dd>
+              </div>
+              <div class="flex justify-between items-center py-1 border-b border-ink/15">
+                <dt class="font-bold text-ink/80">Erro Quad. Médio (RMSE):</dt>
+                <dd id="val-rmse" class="font-bold text-ink tabular-nums">0.4650</dd>
+              </div>
+              <div class="flex justify-between items-center py-1">
+                <dt class="font-bold text-ink/80">Interseção Dia X (t):</dt>
+                <dd id="val-tcrit" class="font-bold text-starRed tabular-nums">2068.6180</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="mt-5 pt-3 border-t-3 border-ink">
+            <button type="button" id="btn-toggle-csv-table" class="stamp-btn w-full py-2.5 px-4 bg-goldYellow text-ink font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-between cursor-pointer">
+              <span>INSPECIONAR DADOS DO CSV</span>
+              <span id="table-toggle-arrow" class="bg-ink text-goldYellow px-2 py-0.5 text-[10px]">
+                ABRIR &darr;
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABELA EXPANSÍVEL PARA INSPECIONAR OS DADOS DO CSV -->
+      <div id="csv-table-panel" class="hidden bg-cardpaper ink-border press-shadow">
+        <div class="border-b-3 border-ink bg-paper px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs font-bold uppercase text-ink">
+              SÉRIE DA PASTA /DATA &amp; PROJEÇÃO MMQ
+            </span>
+            <span id="table-row-counter" class="bg-ink text-goldYellow font-mono text-[11px] font-bold px-2 py-0.5">
+              0 linhas
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2 font-mono text-xs font-bold">
+            <button type="button" data-filter="all" class="table-filter-btn px-3 py-1 bg-posterRed text-cardpaper border-2 border-ink uppercase cursor-pointer">TODOS</button>
+            <button type="button" data-filter="observed" class="table-filter-btn px-3 py-1 bg-cardpaper text-ink border-2 border-ink uppercase cursor-pointer">OBSERVADOS</button>
+            <button type="button" data-filter="projected" class="table-filter-btn px-3 py-1 bg-cardpaper text-ink border-2 border-ink uppercase cursor-pointer">PROJEÇÃO</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto max-h-96">
+          <table class="w-full text-left border-collapse font-mono text-xs tabular-nums">
+            <thead class="bg-ink text-goldYellow uppercase sticky top-0 border-b-3 border-ink">
+              <tr>
+                <th class="py-3 px-4 border-r border-cardpaper/20">ANO</th>
+                <th class="py-3 px-4 border-r border-cardpaper/20">DATA</th>
+                <th class="py-3 px-4 border-r border-cardpaper/20">OBSERVADO (yᵢ)</th>
+                <th class="py-3 px-4 border-r border-cardpaper/20">ESTIMADO MMQ (ŷᵢ)</th>
+                <th class="py-3 px-4 border-r border-cardpaper/20">RESÍDUO (eᵢ)</th>
+                <th class="py-3 px-4">STATUS</th>
+              </tr>
+            </thead>
+            <tbody id="csv-table-body" class="divide-y-2 divide-ink/20">
+              <!-- Preenchido via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. LABORATÓRIO DE DADOS .CSV (/DATA) E CONTROLES INTERATIVOS          -->
+    <!-- ===================================================================== -->
+    <section id="laboratorio-csv" aria-labelledby="lab-title" class="bg-cardpaper ink-border press-shadow-lg p-5 sm:p-7 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-5 border-b-3 border-ink">
+        <div>
+          <span class="bg-posterRed text-cardpaper font-mono text-xs font-bold px-2.5 py-0.5 uppercase border-2 border-ink inline-block mb-2 sticker-tilt-left">
+            LABORATÓRIO NUMÉRICO // PYTHON (/DATA/*.CSV) &rarr; NAVEGADOR
+          </span>
+          <h2 id="lab-title" class="font-poster text-3xl sm:text-4xl text-ink uppercase tracking-wide">
+            LABORATÓRIO DE DADOS .CSV &amp; SIMULADOR DE LIMIAR CRÍTICO
+          </h2>
+          <p id="active-source-label" class="font-mono text-xs font-bold text-forestGreen mt-1">
+            FONTE ATIVA: ./data/mmq_calotas_polares.csv // LIMIAR 1.00 MILHÕES DE KM²
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a id="btn-download-sample" href="./data/mmq_calotas_polares.csv" download="mmq_calotas_polares.csv" class="stamp-btn px-4 py-2.5 bg-goldYellow text-ink font-mono font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="square" d="M4 16v4h16v-4M12 16V4m0 12l-4-4m4 4l4-4" />
+            </svg>
+            BAIXAR CSV (/DATA)
+          </a>
+
+          <button type="button" id="btn-open-python" class="stamp-btn px-4 py-2.5 bg-ink text-goldYellow font-mono font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer">
+            <span>&lt;/&gt; VER CÓDIGO PYTHON (MMQ)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Seletor de Arquivos da Pasta /data -->
+      <div class="border-3 border-ink bg-paper p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-11 h-11 bg-ink text-goldYellow border-2 border-ink flex items-center justify-center font-mono font-bold text-sm shrink-0">
+            /DATA
+          </div>
+          <div class="font-mono text-xs">
+            <p class="font-bold text-ink uppercase">
+              LEITURA DIRETA DO DIRETÓRIO LOCAL <code class="bg-goldYellow px-1 border border-ink font-bold">/data</code>
+            </p>
+            <p class="text-ink/80 mt-0.5">
+              Os datasets são carregados automaticamente de <code class="font-bold underline">/data/*.csv</code>. Selecione o arquivo abaixo ou clique em <code class="font-bold underline">BAIXAR CSV (/DATA)</code> para obter o arquivo original.
+            </p>
+            <div id="data-folder-files" class="flex flex-wrap items-center gap-2 mt-2.5">
+              <!-- Botões dos CSVs da pasta /data preenchidos via JS -->
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="btn-reset-dataset" class="stamp-btn px-3.5 py-2 bg-cardpaper text-ink font-mono text-[11px] font-bold uppercase shrink-0 cursor-pointer">
+          RECARREGAR /DATA PADRÃO
+        </button>
+      </div>
+
+      <!-- Controles Interativos ao Vivo -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Seletor de Grau do Polinômio MMQ (Grau 1 vs Grau 2) -->
+        <div class="lg:col-span-4 bg-paper ink-border p-4 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-[11px] font-bold text-ink uppercase tracking-wider block mb-2">
+              GRAU DO MODELO MMQ
+            </span>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-degree="1" class="degree-selector-btn stamp-btn py-2.5 px-3 bg-posterRed text-cardpaper font-mono text-xs font-bold uppercase cursor-pointer">
+                GRAU 1 (LINEAR)
+                <span class="block text-[10px] font-normal mt-0.5">y = ax + b</span>
+              </button>
+              <button type="button" data-degree="2" class="degree-selector-btn stamp-btn py-2.5 px-3 bg-cardpaper text-ink font-mono text-xs font-bold uppercase cursor-pointer">
+                GRAU 2 (QUADRÁTICO)
+                <span class="block text-[10px] font-normal mt-0.5">y = ax² + bx + c</span>
+              </button>
+            </div>
+          </div>
+          <p class="font-mono text-[11px] text-ink/75 mt-3">
+            Compare a tendência linear média com a aceleração quadrática do degelo polar.
+          </p>
+        </div>
+
+        <!-- Simulador de Limiar Crítico ao Vivo (Slider + Numeric Input) -->
+        <div class="lg:col-span-5 bg-goldYellow ink-border p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <label for="threshold-number-input" class="font-mono text-[11px] font-bold text-ink uppercase tracking-wider">
+              SIMULAR LIMIAR CRÍTICO AO VIVO
+            </label>
+            <div class="flex items-center gap-1.5">
+              <input type="number" step="any" id="threshold-number-input" value="1.00" class="w-24 px-2 py-1 bg-cardpaper ink-border text-starRed font-mono text-sm font-bold text-right tabular-nums focus:outline-none" />
+              <span id="threshold-unit-badge" class="font-mono text-xs font-bold text-ink">milhões de km²</span>
+            </div>
+          </div>
+
+          <div class="my-2">
+            <input type="range" id="threshold-range-input" min="0" max="7.5" step="0.05" value="1.00" class="zine-slider" />
+            <div class="flex justify-between font-mono text-[10px] font-bold text-ink mt-1.5 tabular-nums">
+              <span id="range-min-label">0.00 milhões de km²</span>
+              <span class="bg-ink text-goldYellow px-1.5 uppercase">AJUSTE AO VIVO</span>
+              <span id="range-max-label">7.50 milhões de km²</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nome da Variável e Unidade Editáveis -->
+        <div class="lg:col-span-3 bg-paper ink-border p-4 flex flex-col justify-between space-y-3">
+          <div>
+            <label for="variable-name-input" class="block font-mono text-[11px] font-bold text-ink uppercase mb-1">
+              VARIÁVEL CLIMÁTICA
+            </label>
+            <input type="text" id="variable-name-input" value="Extensão Mínima do Gelo Marinho Ártico" class="w-full px-2.5 py-1.5 bg-cardpaper border-2 border-ink focus:bg-goldYellow/30 focus:outline-none font-mono text-xs font-bold text-ink" />
+          </div>
+          <div>
+            <label for="variable-unit-input" class="block font-mono text-[11px] font-bold text-ink uppercase mb-1">
+              UNIDADE DE MEDIDA
+            </label>
+            <input type="text" id="variable-unit-input" value="milhões de km²" class="w-full px-2.5 py-1.5 bg-cardpaper border-2 border-ink focus:bg-goldYellow/30 focus:outline-none font-mono text-xs font-bold text-ink" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- RODAPÉ IMPRESSO                                                         -->
+  <!-- ======================================================================= -->
+  <footer class="border-t-4 border-ink bg-ink text-cardpaper mt-10">
+    <div class="h-2.5 w-full woodcut-stripe-red"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 grid grid-cols-1 md:grid-cols-12 gap-6">
+      <div class="md:col-span-5 space-y-1.5">
+        <div class="font-poster text-3xl text-goldYellow uppercase tracking-wide">
+          BOLETIM CLIMÁTICO <span class="text-posterRed">MMQ</span> // DEGELO POLAR
+        </div>
+        <p id="footer-institution" class="font-mono text-xs font-bold text-cardpaper">
+          UNIVERSIDADE FEDERAL DO RIO GRANDE DO NORTE &bull; DIMAp
+        </p>
+        <p class="font-mono text-xs text-cardpaper/80">
+          Equipe: <span id="footer-team" class="text-goldYellow font-bold">Integrande 1, Integrante 2, Integrante 3 e Integrante 4</span>
+        </p>
+      </div>
+
+      <div class="md:col-span-7 border-t-2 md:border-t-0 md:border-l-2 border-cardpaper/25 pt-4 md:pt-0 md:pl-8">
+        <h4 class="font-mono text-xs font-bold text-goldYellow uppercase tracking-wider mb-1.5">
+          Dados do Trabalho
+        </h4>
+        <p class="font-mono text-xs text-cardpaper/80 leading-relaxed">
+          Esse manifesto e suas medições foram feitos na terceira unidade da disciplina de <span class="text-cardpaper font-bold">Cálculo Numérico</span>, lecionada pelo professor <span class="text-cardpaper font-bold">Matheus Menezes</span>.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: VER CÓDIGO PYTHON (MMQ — CALOTAS POLARES)                      -->
+  <!-- ======================================================================= -->
+  <div id="modal-python" class="fixed inset-0 z-50 hidden bg-ink/85 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-3xl bg-cardpaper border-4 border-ink press-shadow-lg p-6 sm:p-7 space-y-4 my-8">
+      <div class="flex items-center justify-between border-b-3 border-ink pb-3.5">
+        <div>
+          <span class="bg-posterRed text-cardpaper font-mono text-[11px] font-bold px-2 py-0.5 uppercase border border-ink">
+            SCRIPT PYTHON // NUMPY &amp; PANDAS
+          </span>
+          <h3 class="font-poster text-3xl text-ink uppercase mt-1">CÓDIGO PYTHON PARA GERAR O .CSV EM /DATA</h3>
+        </div>
+        <button type="button" id="btn-close-python" class="stamp-btn px-3 py-1.5 bg-paper text-ink font-mono text-xs font-bold uppercase cursor-pointer">
+          FECHAR [ESC]
+        </button>
+      </div>
+
+      <p class="font-mono text-xs text-ink bg-goldYellow/45 p-3 border-2 border-ink font-bold">
+        Execute este script em Python para ajustar a extensão do gelo polar pelo Método dos Mínimos Quadrados (MMQ) e salvar o arquivo em <code class="bg-ink text-goldYellow px-1">data/mmq_calotas_polares.csv</code>.
+      </p>
+
+      <pre id="python-code-block" class="font-mono text-xs text-goldYellow bg-ink ink-border p-4 overflow-x-auto leading-relaxed">import os
+import numpy as np
+import pandas as pd
+
+# 1. Extensão mínima do gelo marinho Ártico (milhões de km², 1980-2026)
+anos = np.array([1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2026])
+extensao_gelo = np.array([7.67, 6.70, 6.14, 6.08, 6.25, 5.50, 4.87, 4.62, 4.00, 4.25])
+limite_critico = 1.00  # Limiar científico de colapso (Ártico livre de gelo)
+
+# 2. Ajuste pelo Método dos Mínimos Quadrados (grau=1 linear ou grau=2 quadrático)
+grau = 1
+coeficientes = np.polyfit(anos, extensao_gelo, grau)
+modelo_mmq = np.poly1d(coeficientes)
+
+# Calcula o ano exato (Dia X) em que modelo_mmq(t) == limite_critico
+raizes = (modelo_mmq - limite_critico).roots
+raizes_futuras = raizes[np.isreal(raizes) & (raizes.real > anos.max())].real
+dia_x = float(np.min(raizes_futuras))
+print(f"Coeficientes MMQ: {coeficientes} | Dia X do Colapso Polar: {dia_x:.3f}")
+
+# 3. Exporta série histórica + projeção futura diretamente na pasta /data
+os.makedirs("data", exist_ok=True)
+anos_saida = np.arange(anos.min(), int(np.ceil(dia_x)) + 3)
+df = pd.DataFrame({
+    "ano": anos_saida,
+    "data": [f"{y}-09-15" for y in anos_saida],
+    "valor_observado": [extensao_gelo[list(anos).index(y)] if y in anos else "" for y in anos_saida],
+    "valor_mmq": np.round(modelo_mmq(anos_saida), 4),
+    "limite_critico": limite_critico
+})
+df.to_csv("data/mmq_calotas_polares.csv", index=False)</pre>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" id="btn-copy-python" class="stamp-btn px-5 py-2.5 bg-posterRed text-cardpaper font-mono text-xs font-bold uppercase tracking-wider cursor-pointer">
+          COPIAR SCRIPT PYTHON
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: EDITAR MANIFESTO E EQUIPE                                      -->
+  <!-- ======================================================================= -->
+  <div id="modal-manifesto" class="fixed inset-0 z-50 hidden bg-ink/85 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-3xl bg-cardpaper border-4 border-ink press-shadow-lg p-6 sm:p-7 space-y-4 my-8">
+      <div class="flex items-center justify-between border-b-3 border-ink pb-3.5">
+        <div>
+          <span class="bg-goldYellow text-ink font-mono text-[11px] font-bold px-2 py-0.5 uppercase border border-ink">
+            EDIÇÃO DO MANIFESTO
+          </span>
+          <h3 class="font-poster text-3xl text-ink uppercase mt-1">EDITAR MANIFESTO E EQUIPE</h3>
+        </div>
+        <button type="button" id="btn-close-manifesto" class="stamp-btn px-3 py-1.5 bg-paper text-ink font-mono text-xs font-bold uppercase cursor-pointer">
+          FECHAR [ESC]
+        </button>
+      </div>
+
+      <p class="font-mono text-xs text-ink bg-paper p-3 border-2 border-ink">
+        Variáveis dinâmicas disponíveis: <code class="bg-posterRed text-cardpaper px-1 font-bold">{DIA_X}</code>, <code class="bg-goldYellow text-ink px-1 border border-ink font-bold">{LIMITE}</code>, <code class="bg-forestGreen text-cardpaper px-1 font-bold">{VARIAVEL}</code>, <code class="bg-ink text-goldYellow px-1 font-bold">{TAXA_ANUAL}</code>, <code class="font-bold underline">{TEMPO_RESTANTE}</code> e <code class="font-bold underline">{R2}</code>.
+      </p>
+
+      <div class="space-y-3.5 font-mono text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-ink uppercase mb-1">DISCIPLINA &amp; UNIVERSIDADE</label>
+            <input type="text" id="edit-institution" class="w-full px-3 py-2 bg-paper border-2 border-ink focus:bg-goldYellow/25 focus:outline-none font-bold text-ink" />
+          </div>
+          <div>
+            <label class="block font-bold text-ink uppercase mb-1">INTEGRANTES DA EQUIPE</label>
+            <input type="text" id="edit-team" class="w-full px-3 py-2 bg-paper border-2 border-ink focus:bg-goldYellow/25 focus:outline-none font-bold text-ink" />
+          </div>
+        </div>
+
+        <div class="border-t-2 border-ink/20 pt-3">
+          <label class="block font-bold text-ink uppercase mb-1">TÍTULO DO EIXO 01</label>
+          <input type="text" id="edit-title-1" class="w-full px-3 py-1.5 bg-paper border-2 border-ink font-bold text-ink mb-1.5" />
+          <label class="block font-bold text-ink uppercase mb-1">TEXTO DO EIXO 01</label>
+          <textarea id="edit-body-1" rows="3" class="w-full px-3 py-2 bg-paper border-2 border-ink font-editorial text-sm text-ink"></textarea>
+        </div>
+
+        <div class="border-t-2 border-ink/20 pt-3">
+          <label class="block font-bold text-starRed uppercase mb-1">TÍTULO DO EIXO 02</label>
+          <input type="text" id="edit-title-2" class="w-full px-3 py-1.5 bg-paper border-2 border-ink font-bold text-ink mb-1.5" />
+          <label class="block font-bold text-starRed uppercase mb-1">TEXTO DO EIXO 02</label>
+          <textarea id="edit-body-2" rows="3" class="w-full px-3 py-2 bg-paper border-2 border-ink font-editorial text-sm text-ink"></textarea>
+        </div>
+
+        <div class="border-t-2 border-ink/20 pt-3">
+          <label class="block font-bold text-forestGreen uppercase mb-1">TÍTULO DO EIXO 03</label>
+          <input type="text" id="edit-title-3" class="w-full px-3 py-1.5 bg-paper border-2 border-ink font-bold text-ink mb-1.5" />
+          <label class="block font-bold text-forestGreen uppercase mb-1">TEXTO DO EIXO 03</label>
+          <textarea id="edit-body-3" rows="3" class="w-full px-3 py-2 bg-paper border-2 border-ink font-editorial text-sm text-ink"></textarea>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-3 border-ink">
+        <button type="button" id="btn-reset-manifesto" class="stamp-btn px-4 py-2 bg-paper text-ink font-mono text-xs font-bold uppercase cursor-pointer">
+          RESTAURAR PADRÃO
+        </button>
+        <div class="flex items-center gap-3">
+          <button type="button" id="btn-cancel-manifesto" class="stamp-btn px-4 py-2 bg-cardpaper text-ink font-mono text-xs font-bold uppercase cursor-pointer">
+            CANCELAR
+          </button>
+          <button type="button" id="btn-save-manifesto" class="stamp-btn px-6 py-2 bg-posterRed text-cardpaper font-mono text-xs font-bold uppercase tracking-wider cursor-pointer">
+            SALVAR ALTERAÇÕES
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICAÇÃO TOAST ESTILO CARIMBO -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
