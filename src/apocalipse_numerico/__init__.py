@@ -19,11 +19,16 @@ from apocalipse_numerico.mmq import (
     quadratica,
     r2
 )
+from apocalipse_numerico.tipos import Coeficientes, DefinicaoModelo, Resultados, Vetor
 
+ANO_FINAL_PREVISAO = 2060
+ANOS_RESUMO_PREVISAO = [2030, 2040, 2050, 2060]  # anos mostrados no terminal
 PASTA_LOGS = PASTA_DADOS / "logs"
+PERIODOS_POR_ANO = 12  
+
 
 # nome_do_metodo: modelo, funcao_de_ajuste, se_retorna_ln(y)
-MODELOS = {
+MODELOS: dict[str, DefinicaoModelo] = {
     "linear": (linear, coef_linear, False),
     "logaritmica": (logaritmica, coef_logaritmica, False),
     "quadratica": (quadratica, coef_quadratica, False),
@@ -32,41 +37,34 @@ MODELOS = {
     "geometrica": (geometrica, coef_geometrica, True),
 }
 
-def _avalia(id: str, coefs: tuple[float, ...], x: np.ndarray) -> np.ndarray:
-    """Aplica os coeficientes e um vetor X em um modelo"""
-    modelo, _, em_log = MODELOS[id]
+def _aplica_modelo(id_modelo: str, coefs: Coeficientes, x: Vetor) -> Vetor:
+    modelo, _, em_log = MODELOS[id_modelo]
     if em_log:
         return -np.exp(modelo(x, *coefs))  # ln|y| -> y
     return modelo(x, *coefs)
 
 
-def _ajusta(x: np.ndarray, y: np.ndarray, y_pos: np.ndarray) -> dict[str, tuple[tuple[float, ...], np.ndarray]]:
-    """Ajusta cada modelo e o aplica em todos os pontos x. Devolve {modelo: (coeficientes, ajuste)}."""
-    resultados = {}
+def _ajusta_com_modelos(x: Vetor, y: Vetor, y_pos: Vetor) -> Resultados:
+    resultados: Resultados = {}
     for modelo, (_, coef, em_log) in MODELOS.items():
         coefs = coef(x, y_pos if em_log else y)
-        resultados[modelo] = (coefs, _avalia(modelo, coefs, x))
+        resultados[modelo] = (coefs, _aplica_modelo(modelo, coefs, x))
     return resultados
 
-
-ANO_FINAL_PREVISAO = 2060
-PERIODOS_POR_ANO = 12  
-ANOS_RESUMO_PREVISAO = [2030, 2040, 2050, 2060]  # anos mostrados no terminal
-
-def _gerar_anos(ultimo_ano: float) -> np.ndarray:
+def _gerar_anos(ultimo_ano: float) -> Vetor:
     passo = 1 / PERIODOS_POR_ANO
     inicio = np.floor(ultimo_ano * PERIODOS_POR_ANO + 1) / PERIODOS_POR_ANO
     n = int(round((ANO_FINAL_PREVISAO + 1 - inicio) / passo))
     return inicio + passo * np.arange(n)
 
 
-def _previsao(nome: str, ultimo_ano: float, resultados: dict, anos: np.ndarray | None = None) -> str:
+def _previsao(nome: str, ultimo_ano: float, resultados: Resultados, anos: Vetor | None = None) -> str:
     """Aplica cada um dos modelos a uma série de anos"""
     if anos is None:
         anos = _gerar_anos(ultimo_ano)
     colunas = {"ano": anos}
     for modelo, (coefs, _) in resultados.items():
-        colunas[modelo] = _avalia(modelo, coefs, anos - ANO_BASE)
+        colunas[modelo] = _aplica_modelo(modelo, coefs, anos - ANO_BASE)
     tabela = pd.DataFrame(colunas).to_string(
         index=False, formatters={"ano": lambda v: f"{v:.3f}"}, float_format=lambda v: f"{v:.2f}"
     )
@@ -76,7 +74,7 @@ def _previsao(nome: str, ultimo_ano: float, resultados: dict, anos: np.ndarray |
     )
 
 
-def _resumo(nome: str, y: np.ndarray, resultados: dict) -> str:
+def _gerar_tabela_resumo(nome: str, y: Vetor, resultados: Resultados) -> str:
     """Tabela-resumo por modelo"""
     linhas = [
         f"\n=== {nome} — resumo ===",
@@ -89,8 +87,7 @@ def _resumo(nome: str, y: np.ndarray, resultados: dict) -> str:
     return "\n".join(linhas)
 
 
-def _tabela(nome: str, df: pd.DataFrame, y: np.ndarray, resultados: dict) -> str:
-    """Tabela completa com g(x) e erro de cada modelo em todos os pontos."""
+def _gerar_tabela(nome: str, df: pd.DataFrame, y: Vetor, resultados: Resultados) -> str:
     colunas = {("ano", ""): df["time"].to_numpy(), ("real", ""): y}
     for modelo, (_, ajuste) in resultados.items():
         colunas[(modelo, "g(x)")] = ajuste
@@ -110,14 +107,14 @@ def main() -> None:
 
     with open(caminho_log, "w", encoding="utf-8") as log:
         for nome, df in carregar_dados_mmq().items():
-            y = df["mass (gt)"].to_numpy()
-            resultados = _ajusta(df["t"].to_numpy(), y, df["mass_pos"].to_numpy())
+            y: Vetor = df["mass (gt)"].to_numpy()
+            resultados = _ajusta_com_modelos(df["t"].to_numpy(), y, df["mass_pos"].to_numpy())
             ultimo_ano = df["time"].iloc[-1]
 
-            resumo = _resumo(nome, y, resultados)
+            resumo = _gerar_tabela_resumo(nome, y, resultados)
             print(resumo)
             print(_previsao(nome, ultimo_ano, resultados, np.array(ANOS_RESUMO_PREVISAO)))
-            log.write(_tabela(nome, df, y, resultados) + "\n")
+            log.write(_gerar_tabela(nome, df, y, resultados) + "\n")
             log.write(resumo + "\n")
             log.write(_previsao(nome, ultimo_ano, resultados) + "\n")
 

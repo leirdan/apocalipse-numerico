@@ -3,6 +3,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from apocalipse_numerico.tipos import Datasets, Vetor
+
 # Valor usado no lugar de y = 0, já que ln(0) não existe
 EPSILON_Y = 1e-2
 
@@ -19,7 +21,7 @@ ARQUIVOS = {
     "greenland": "greenland_mass_200204_202609.txt",
 }
 
-def carregar_dados_mmq(pasta_origem: Path | str = PASTA_DADOS) -> dict[str, pd.DataFrame]:
+def carregar_dados_mmq(pasta_origem: Path | str = PASTA_DADOS) -> Datasets:
     pasta_origem = Path(pasta_origem)
     datasets = {}
 
@@ -44,11 +46,11 @@ def carregar_dados_mmq(pasta_origem: Path | str = PASTA_DADOS) -> dict[str, pd.D
     return datasets
 
 
-def positivar(y: np.ndarray) -> np.ndarray:
+def positivar(y: Vetor) -> Vetor:
     """Transforma as massas em valores > 0 para os modelos em ln(y): usa |y| e troca y = 0 por EPSILON_Y"""
     abs_y = np.abs(y)
     return np.where(abs_y == 0, EPSILON_Y, abs_y)
 
-def deslocar_tempo(x: np.ndarray) -> np.ndarray:
+def deslocar_tempo(x: Vetor) -> Vetor:
     """Transforma o ano decimal em tempo decorrido desde ANO_BASE"""
     return x - ANO_BASE

@@ -2,76 +2,76 @@
 import numpy as np
 
 from apocalipse_numerico.sistemas_lineares import gauss_elim
+from apocalipse_numerico.tipos import Vetor
+
+type Coef2 = tuple[float, float]
+type Coef3 = tuple[float, float, float]
 
 # Os modelos abaixos devem receber os parâmetros _a_ e _b_ já calculados
 # conforme sua natureza; i.e., ao chamar `potencia`, _a_ e _b_ devem ser retornados
 # de `coef_potencia`
 # Todos os modelos estão na forma linear
-
-def linear(x: np.ndarray, a: float, b: float) -> np.ndarray:
+def linear(x: Vetor, a: float, b: float) -> Vetor:
     return a * x + b
 
-def logaritmica(x: np.ndarray, a: float, b: float) -> np.ndarray:
+def logaritmica(x: Vetor, a: float, b: float) -> Vetor:
     return a * np.log(x) + b
 
-def exponencial(x: np.ndarray, a: float, b: float) -> np.ndarray:
+def exponencial(x: Vetor, a: float, b: float) -> Vetor:
     return a * x + np.log(b)
 
-def potencia(x: np.ndarray, a: float, b: float) -> np.ndarray:
+def potencia(x: Vetor, a: float, b: float) -> Vetor:
     return a * np.log(x) + np.log(b)
 
-def geometrica(x: np.ndarray, a: float, b: float) -> np.ndarray:
+def geometrica(x: Vetor, a: float, b: float) -> Vetor:
     return np.log(a) * x + np.log(b)
 
-def quadratica(x: np.ndarray, a: float, b: float, c: float) -> np.ndarray:
+def quadratica(x: Vetor, a: float, b: float, c: float) -> Vetor:
     return a * x**2 + b * x + c
 
-def _tabelamento(x: np.ndarray, y: np.ndarray) -> tuple[int, float, float, float, float]:
+def _tabelamento(x: Vetor, y: Vetor) -> tuple[int, float, float, float, float]:
     """Calcula (n, sum{x}, sum{y}, sum{x^2}, sum{x times y})"""
     return len(x), x.sum(), y.sum(), np.dot(x, x), np.dot(x, y)
 
-def _ajusta_linearmente(x: np.ndarray, y: np.ndarray) -> tuple[float, float]:
-    """Ajuste Y = A*X + B por MMQ"""
+def _ajuste_linear(x: Vetor, y: Vetor) -> tuple[float, float]:
+    """Calcula Y = A*X + B por MMQ"""
     n, sum_x, sum_y, square_x, sum_prod_xy = _tabelamento(x, y)
     bottom = n * square_x - sum_x**2
     a = (n * sum_prod_xy - sum_y * sum_x) / bottom
     b = (square_x * sum_y - sum_x * sum_prod_xy) / bottom
     return float(a), float(b)
 
+def coef_a(x: Vetor, y: Vetor) -> float:
+    return _ajuste_linear(x, y)[0]
 
-def coef_a(x: np.ndarray, y: np.ndarray) -> float:
-    """Coeficiente angular da reta y = a*x + b ajustada por MMQ."""
-    return _ajusta_linearmente(x, y)[0]
-
-def coef_b(x: np.ndarray, y: np.ndarray) -> float:
-    """Coeficiente linear da reta y = a*x + b ajustada por MMQ."""
-    return _ajusta_linearmente(x, y)[1]
+def coef_b(x: Vetor, y: Vetor) -> float:
+    return _ajuste_linear(x, y)[1]
 
 
-def coef_linear(x: np.ndarray, y: np.ndarray) -> tuple[float, float]:
-    return _ajusta_linearmente(x, y)
+def coef_linear(x: Vetor, y: Vetor) -> Coef2:
+    return _ajuste_linear(x, y)
 
 
-def coef_logaritmica(x: np.ndarray, y: np.ndarray) -> tuple[float, float]:
-    return _ajusta_linearmente(np.log(x), y)
+def coef_logaritmica(x: Vetor, y: Vetor) -> Coef2:
+    return _ajuste_linear(np.log(x), y)
 
 
-def coef_exponencial(x: np.ndarray, y: np.ndarray) -> tuple[float, float]:
-    a, ln_b = _ajusta_linearmente(x, np.log(y))
+def coef_exponencial(x: Vetor, y: Vetor) -> Coef2:
+    a, ln_b = _ajuste_linear(x, np.log(y))
     return a, float(np.exp(ln_b))
 
 
-def coef_potencia(x: np.ndarray, y: np.ndarray) -> tuple[float, float]:
-    a, ln_b = _ajusta_linearmente(np.log(x), np.log(y))
+def coef_potencia(x: Vetor, y: Vetor) -> Coef2:
+    a, ln_b = _ajuste_linear(np.log(x), np.log(y))
     return a, float(np.exp(ln_b))
 
 
-def coef_geometrica(x: np.ndarray, y: np.ndarray) -> tuple[float, float]:
-    ln_a, ln_b = _ajusta_linearmente(x, np.log(y))
+def coef_geometrica(x: Vetor, y: Vetor) -> Coef2:
+    ln_a, ln_b = _ajuste_linear(x, np.log(y))
     return float(np.exp(ln_a)), float(np.exp(ln_b))
 
 
-def coef_quadratica(x: np.ndarray, y: np.ndarray) -> tuple[float, float, float]:
+def coef_quadratica(x: Vetor, y: Vetor) -> Coef3:
     # Montando os somatórios do sistema linear
     s = [np.sum(x**k) for k in range(5)]
     t = [np.dot(x**k, y) for k in range(3)]
@@ -86,12 +86,12 @@ def coef_quadratica(x: np.ndarray, y: np.ndarray) -> tuple[float, float, float]:
     a, b, c = gauss_elim(m_a, m_b)
     return float(a), float(b), float(c)
 
-def sq_res(g_x: np.ndarray, y: np.ndarray) -> float:
+def sq_res(g_x: Vetor, y: Vetor) -> float:
     return np.sum(np.pow(y - g_x, 2))
 
-def sq_tot(y: np.ndarray) -> float:
+def sq_tot(y: Vetor) -> float:
     return np.sum(np.pow(y - y.mean(), 2))
 
-def r2(g_x: np.ndarray, y: np.ndarray) -> float:
+def r2(g_x: Vetor, y: Vetor) -> float:
     """Cálculo da precisão da regressão com base na métrica do R^2. A fórmula usada é a 1 - SQRes / SQTot"""
     return 1 - sq_res(g_x, y) / sq_tot(y)
