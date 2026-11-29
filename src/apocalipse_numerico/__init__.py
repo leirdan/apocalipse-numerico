@@ -1,6 +1,6 @@
 import numpy as np
 
-from apocalipse_numerico.dados import carregar_dados_mmq
+from apocalipse_numerico.dados import ANO_BASE, carregar_dados_mmq, deslocar_tempo, positivar
 from apocalipse_numerico.mmq import (
     coef_exponencial,
     coef_geometrica,
@@ -26,27 +26,28 @@ MODELOS = {
     "geometrica": (geometrica, coef_geometrica, True),
 }
 
+def _imprime(rotulo: str, coefs: tuple[float, ...], previsto: float, y_final: float) -> None:
+    texto_coefs = ", ".join(f"{c:.6g}" for c in coefs)
+    print(f"{rotulo:<24} {texto_coefs:<44} {previsto:>14.2f} {previsto - y_final:>11.2f}")
+
 
 def main() -> None:
     dados = carregar_dados_mmq()
 
     for nome, df in dados.items():
-        x = df["time"].to_numpy()
+        x = deslocar_tempo(df["time"].to_numpy())  # t = ano - ANO_BASE
         y = df["mass (gt)"].to_numpy()
+        y_pos = positivar(y)  # dataset transformado para os modelos em ln(y)
         ultimo = df.iloc[-1]
-        x_final, y_final = np.float64(ultimo["time"]), ultimo["mass (gt)"]
+        x_final, y_final = deslocar_tempo(np.float64(ultimo["time"])), ultimo["mass (gt)"]
 
-        print(f"\n=== {nome} — último ponto: t = {x_final}, massa real = {y_final:.2f} Gt ===")
-        print(f"{'modelo':<12} {'coeficientes':<52} {'previsto (Gt)':>14} {'erro (Gt)':>11}")
+        print(f"\n=== {nome} — último ponto: t = {x_final:.2f} ({x_final + ANO_BASE:.2f}), massa real = {y_final:.2f} Gt ===")
+        print(f"{'modelo':<24} {'coeficientes':<44} {'previsto (Gt)':>14} {'erro (Gt)':>11}")
         for modelo, (funcao, coef, em_log) in MODELOS.items():
-            try:
-                coefs = coef(x, y)
-            except ValueError as erro:
-                print(f"{modelo:<12} não aplicável: {erro}")
-                continue
-            previsto = funcao(x_final, *coefs)
             if em_log:
-                previsto = np.exp(previsto) 
-            previsto = float(previsto)
-            texto_coefs = ", ".join(f"{c:.6g}" for c in coefs)
-            print(f"{modelo:<12} {texto_coefs:<52} {previsto:>14.2f} {previsto - y_final:>11.2f}")
+                coefs = coef(x, y_pos)
+                previsto = -np.exp(funcao(x_final, *coefs))  # ln|y| -> y, com o sinal da massa
+            else:
+                coefs = coef(x, y)
+                previsto = funcao(x_final, *coefs)
+            _imprime(modelo, coefs, float(previsto), y_final)

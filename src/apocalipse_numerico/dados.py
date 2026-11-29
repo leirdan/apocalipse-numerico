@@ -1,6 +1,14 @@
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
+
+# Valor usado no lugar de y = 0, já que ln(0) não existe
+EPSILON_Y = 1e-2
+
+# os anos passam a ser contados a partir de ANO_BASE para evitar underflow
+# com o modelo da potência. 
+ANO_BASE = 1972
 
 PASTA_ASSETS = Path(__file__).resolve().parents[2] / "assets"
 
@@ -32,3 +40,13 @@ def carregar_dados_mmq(pasta_origem: Path | str = PASTA_ASSETS) -> dict[str, pd.
             print(f"Aviso: Arquivo {caminho} não encontrado.")
 
     return datasets
+
+
+def positivar(y: np.ndarray) -> np.ndarray:
+    """Transforma as massas em valores > 0 para os modelos em ln(y): usa |y| e troca y = 0 por EPSILON_Y"""
+    abs_y = np.abs(y)
+    return np.where(abs_y == 0, EPSILON_Y, abs_y)
+
+def deslocar_tempo(x: np.ndarray) -> np.ndarray:
+    """Transforma o ano decimal em tempo decorrido desde ANO_BASE"""
+    return x - ANO_BASE
