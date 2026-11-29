@@ -8,7 +8,7 @@ EPSILON_Y = 1e-2
 
 # os anos passam a ser contados a partir de ANO_BASE para evitar underflow
 # com o modelo da potência. 
-ANO_BASE = 1972
+ANO_BASE = 1990
 
 PASTA_DADOS = Path(__file__).resolve().parents[2] / "data"
 
