@@ -18,11 +18,12 @@ Esse fracasso não é abstrato; ele aparece direto nos registros de perda de
 massa da Antártica e da Groenlândia. Não estamos falando apenas de gelo
 flutuante recuando, mas de bilhões de toneladas de gelo continental derretendo
 e sendo despejadas nos oceanos ano após ano. A série histórica conta essa
-história sem margem para negacionismo: perdemos {TAXA_ANUAL} e, se tudo
-continuar como está, a previsão científica nos leva ao limiar crítico de
-{LIMITE} em {DIA_X}. Cada um bilhão de tonelada perdida nos polos significa elevação do
-nível do mar, erosão costeira e eventos extremos que atingem primeiro as
-populações vulneráveis e as periferias litorâneas do Sul Global.
+história sem margem para negacionismo: perdemos {PERDA_ANUAL} e, se tudo
+continuar como está, a previsão científica nos leva ao limiar crítico da
+{CALOTA_CRITICA}, de {LIMITE}, em {DIA_X}. Cada bilhão de toneladas perdido nos
+polos significa elevação do nível do mar, erosão costeira e eventos extremos que
+atingem primeiro as populações vulneráveis e as periferias litorâneas do Sul
+Global.
 
 
 # 03 // A TRANSIÇÃO ENERGÉTICA PASSA PELA LUTA DE CLASSES
