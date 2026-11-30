@@ -95,3 +95,47 @@ def sq_tot(y: Vetor) -> float:
 def r2(g_x: Vetor, y: Vetor) -> float:
     """Cálculo da precisão da regressão com base na métrica do R^2. A fórmula usada é a 1 - SQRes / SQTot"""
     return 1 - sq_res(g_x, y) / sq_tot(y)
+
+# ////////////////////////////////////////////////////////////////////////////////////
+# tentativa de chegar aos valores de 'a' e 'b' para aprox. exponencial
+# ////////////////////////////////////////////////////////////////////////////////////
+def ep_coef_b(x_val, y_val, n, try_a):
+  exp_y_arg_ax=0
+  exp_arg_ax=0
+  a=try_a
+  for i in range(n):
+    exp_y_arg_ax+=y_val[i]*np.exp(a*x_val[i])
+    exp_arg_ax+=np.exp(2*a*x_val[i])
+  above=exp_y_arg_ax
+  bottom=exp_arg_ax
+  return above/bottom
+
+def exp_error_for_a(x_val, y_val, n, try_a):
+  b=coef_b(x_val, y_val, n, try_a)
+  diff=0
+  # fazemos um cálculo semelhante ao da SQREG:
+  for i in range(n):
+    r=b*np.exp(try_a*x_val[i])-y_val[i]
+    diff+=r*r
+  return diff
+
+
+# tentativa de chegada em 'a'
+# aplique um valor entre 0 e 1 para step
+def trial_to_reach_a(numtrial, x_val, y_val, n, try_a, step):
+  eps=np.power(10.0, -12)
+  a=try_a
+  b=coef_b(x_val, y_val, n, try_a)
+
+  for _ in range(numtrial):
+    diff=exp_error_for_a(x_val, y_val, n, a)
+    pra_cima=exp_error_for_a(x_val, y_val, n, a+step)
+    pra_baixo=exp_error_for_a(x_val, y_val, n, a-step)
+
+    if diff<eps:
+      break
+    elif pra_cima<pra_baixo:
+      a=a+step # a é um valor que deve subir
+    else:
+      a=a-step # a é um valor que deve descer
+  return a
