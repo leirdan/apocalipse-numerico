@@ -96,9 +96,62 @@ def r2(g_x: Vetor, y: Vetor) -> float:
     """Cálculo da precisão da regressão com base na métrica do R^2. A fórmula usada é a 1 - SQRes / SQTot"""
     return 1 - sq_res(g_x, y) / sq_tot(y)
 
-# ////////////////////////////////////////////////////////////////////////////////////
+
+# //////////////////////////////////////////////////////////////////////////////
+# valores de 'b' (em módulo) e de 'a' para aproximação exponencial
+# //////////////////////////////////////////////////////////////////////////////
+
+'''
+temos que usar módulos aqui; logo, o que podemos obter com
+exp_case_coef_b é o ln do módulo de 'b', e assim obtemos 'b' (em módulo) com 
+np.exp(exp_case_coef_b(x,y,n))
+'''
+
+def exp_case_coef_b(x_val, y_val, n):
+  square_x=0.0
+  square_sum_x=0.0
+  sum_y=0.0
+  sum_x=0.0
+  sum_yx=0.0
+  for i in range(n):
+    square_x+=pow((x_val[i]), 2)
+    sum_y+=np.log(abs(y_val[i]))
+    sum_x+=x_val[i]
+    sum_yx+=(np.log(abs(y_val[i])))*x_val[i]
+    square_sum_x=pow(sum_x, 2)
+  above=square_x*sum_y-sum_x*sum_yx
+  bottom=n*square_x-square_sum_x
+  return above/bottom
+
+
+'''
+o valor de 'a' não depende de conversão: basta alocar a=exp_case_coef_a(x,y,n)
+'''
+def exp_case_coef_a(x_val, y_val, n):
+  square_x=0.0
+  square_sum_x=0.0
+  sum_y=0.0
+  sum_x=0.0
+  sum_yx=0.0
+  for i in range(n):
+    sum_yx+=(np.log(abs(y_val[i])))*x_val[i]
+    sum_x+=x_val[i]
+    sum_y+=np.log(abs(y_val[i]))
+    square_x+=pow((x_val[i]), 2)
+    square_sum_x=pow(sum_x, 2)
+  above=n*sum_yx-sum_x*sum_y
+  bottom=n*square_x-square_sum_x
+  return above/bottom
+
+
+# //////////////////////////////////////////////////////////////////////////////
 # tentativa de chegar aos valores de 'a' e 'b' para aprox. exponencial
-# ////////////////////////////////////////////////////////////////////////////////////
+# //////////////////////////////////////////////////////////////////////////////
+
+# pode ser útil em casos que 
+# (1) busca-se uma precisão mais ok 
+# (2) não queira usar conversões de sinal
+
 def ep_coef_b(x_val, y_val, n, try_a):
   exp_y_arg_ax=0
   exp_arg_ax=0
