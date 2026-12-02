@@ -11,3 +11,6 @@ wheels/
 
 data/logs
 data/csv
+
+# Backtest — saídas geradas
+src/apocalipse_numerico/backtest/csv/
