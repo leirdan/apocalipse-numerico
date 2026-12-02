@@ -8,20 +8,20 @@ O R² mede o quanto uma curva é condizente com os seus dados anteriores. Sobre 
 Como o R² utiliza dados do próprio escopo, não necessariamente a previsão está certa (podem ter fatores novos não captados em anos posteriores). 
 Para testar, faz-se o backtest.
 
-init.py: Código do backtest
-tabelas.py: A partir dos csvs gerados, tabela os dados para melhor visualização (e também para colocar aqui nesse markdown).
-gráficos.py: Faz gráfico.
+- init.py: Código do backtest
+- tabelas.py: A partir dos csvs gerados, tabela os dados para melhor visualização (e também para colocar aqui nesse markdown).
+- gráficos.py: Faz gráfico.
 
 ---
 # R² de cada curva ajustada
-| Curva       | R² Antártica | R² Groenlândia |
-|-------------|-------------:|---------------:|
-| Linear      | 0,9479       | 0,9866         | A curva representa bem os dados
-| Logarítmica | 0,9387       | 0,9856         | A curva representa bem os dados
-| Quadrática  | 0,9513       | 0,9919         | Melhor representação
-| Potência    | 0,4063       | 0,6087         | A curva não representa muito bem 
-| Exponencial | −0,0244      | 0,3792         | Antárica: Resultado pior que a média | Groelândia: Má representação
-| Geométrica  | −0,0244      | 0,3792         | Antárica: Resultado pior que a média | Groelândia: Má representação
+| Curva       | R² Antártica | R² Groenlândia | Comentários                                                         |   
+|-------------|-------------:|---------------:| -------------------------------------------------------------------:|
+| Linear      | 0,9479       | 0,9866         | A curva representa bem os dados                                     |
+| Logarítmica | 0,9387       | 0,9856         | A curva representa bem os dados                                     |
+| Quadrática  | 0,9513       | 0,9919         | Melhor representação                                                |
+| Potência    | 0,4063       | 0,6087         | A curva não representa muito bem                                    |
+| Exponencial | −0,0244      | 0,3792         | Antárica: Resultado pior que a média | Groelândia: Má representação |
+| Geométrica  | −0,0244      | 0,3792         | Antárica: Resultado pior que a média | Groelândia: Má representação |
 
 # Comparação entre o R² da série completa e do treinamento
 | Curva       | Antártica (série completa) | Antártica (treino) | Groenlândia (série completa) | Groenlândia (treino) |
@@ -34,7 +34,9 @@ gráficos.py: Faz gráfico.
 ## Antártica
 **Ajuste no treino (até 2020) e erro na previsão (2021 em diante)**
 <!-- As tabelas saíram meio tortas então aqui eu ajustei na mão :P -->
+<!-- Meu deus acho que o markdown ajusta automaticamente... Não sabia... -->
 | Curva       | R² (treino) | MAE (teste) | RMSE (teste) | Erro no último ano | Posição R² | Posição MAE |
+| ---         | ---:        | ---:        | ---:         | ---:               | :---:      | :---:       |
 | linear      | 0,947       | 370,2       | 414,1        | -686,7             | 2º         | 2º          |
 | logaritmica | 0,901       | 147,7       | 195,2        | -148,8             | 3º         | 1º          |
 | quadratica  | 0,965       | 802,1       | 888,1        | -1.447,5           | 1º         | 3º          |
