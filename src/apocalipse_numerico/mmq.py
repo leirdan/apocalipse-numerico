@@ -198,3 +198,54 @@ def trial_to_reach_a(numtrial, x_val, y_val, n, try_a, step):
     else:
       a=a-step # a é um valor que deve descer
   return a
+
+
+# //////////////////////////////////////////////////////////////////////////////
+# valores de 'b' (em módulo) e de 'a' para aproximação de potência
+# //////////////////////////////////////////////////////////////////////////////
+
+'''
+Quanto ao valor de 'b': 
+
+valor do numerador pode ser muito alto, a depender diferença da escala dos dados usados para x_i e 
+y_i e, quando aplicado o somatório dos (ln(x_i))² isso pode se intensificar e, por sua vez, impedir
+o uso do valor de b na função y=b*a^x. 
+
+Nesse caso, recomenda-se usar a equação que vem da aprox. de potência: ln(|y|)=ln(|b|)+x*ln(|a|)
+'''
+
+def pot_case_coef_b(x_val, y_val, n):
+  square_ln_x=0.0
+  square_sum_x=0.0
+  sum_ln_y=0.0
+  sum_ln_x=0.0
+  sum_ln_yx=0.0
+  for i in range(n):
+    square_ln_x+=pow(np.log(abs(x_val[i])),2)
+    sum_ln_y+=np.log(abs(y_val[i]))
+    sum_ln_x+=np.log(abs(x_val[i]))
+    sum_ln_yx+=(np.log(abs(y_val[i])))*(np.log(abs(x_val[i])))
+    square_sum_x=pow(sum_ln_x, 2)
+  above=square_ln_x*sum_ln_y-sum_ln_x*sum_ln_yx
+  bottom=n*square_ln_x-square_sum_x
+  return above/bottom
+
+
+def pot_case_coef_a(x_val, y_val, n):
+  square_ln_x=0.0
+  square_sum_x=0.0
+  sum_ln_y=0.0
+  sum_ln_x=0.0
+  sum_ln_yx=0.0
+  for i in range(n):
+    sum_ln_yx+=(np.log(abs(y_val[i])))*(np.log(abs(x_val[i])))
+    sum_ln_y+=np.log(abs(y_val[i]))
+    sum_ln_x+=np.log(abs(x_val[i]))
+    square_ln_x+=pow(np.log(abs(x_val[i])),2)
+    square_sum_x=pow(sum_ln_x, 2)
+  above=n*sum_ln_yx-sum_ln_y*sum_ln_x
+  bottom=n*square_ln_x-square_sum_x
+  return above/bottom
+
+
+
