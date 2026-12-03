@@ -56,8 +56,8 @@ def backtest(df: pd.DataFrame, ano_corte: float = ANO_CORTE) -> tuple[pd.DataFra
 
     resumo = pd.DataFrame(linhas)
     # ranking para relatoiro
-    resumo["rank_r2_treino"] = resumo["r2_treino"].rank(ascending=False).astype(int)
-    resumo["rank_mae_teste"] = resumo["mae_teste"].rank().astype(int)
+    resumo["rank_r2_treino"] = resumo["r2_treino"].round(9).rank(ascending=False, method="min").astype(int)
+    resumo["rank_mae_teste"] = resumo["mae_teste"].round(6).rank(method="min").astype(int)
     return resumo, pd.concat(previsoes)
 
 

@@ -57,8 +57,13 @@ def coef_logaritmica(x: Vetor, y: Vetor) -> Coef2:
 
 
 def coef_exponencial(x: Vetor, y: Vetor) -> Coef2:
-    a, ln_b = _ajuste_linear(x, np.log(y))
-    return a, float(np.exp(ln_b))
+    """Minimiza o erro em y (e não em ln(y)), partindo do `a` do ajuste linearizado"""
+    n = len(x)
+    a, _ = _ajuste_linear(x, np.log(y))
+    # refina `a` com passos cada vez menores
+    for passo in (1e-2, 1e-3, 1e-4, 1e-5):
+        a = trial_to_reach_a(50, x, y, n, a, passo)
+    return float(a), float(ep_coef_b(x, y, n, a))
 
 
 def coef_potencia(x: Vetor, y: Vetor) -> Coef2:
@@ -67,8 +72,9 @@ def coef_potencia(x: Vetor, y: Vetor) -> Coef2:
 
 
 def coef_geometrica(x: Vetor, y: Vetor) -> Coef2:
-    ln_a, ln_b = _ajuste_linear(x, np.log(y))
-    return float(np.exp(ln_a)), float(np.exp(ln_b))
+    """b*a^x = b*e^(ln(a)*x): mesmo ajuste da exponencial, com a_geo = e^(a_exp)"""
+    a_exp, b = coef_exponencial(x, y)
+    return float(np.exp(a_exp)), b
 
 
 def coef_quadratica(x: Vetor, y: Vetor) -> Coef3:
@@ -164,7 +170,7 @@ def ep_coef_b(x_val, y_val, n, try_a):
   return above/bottom
 
 def exp_error_for_a(x_val, y_val, n, try_a):
-  b=coef_b(x_val, y_val, n, try_a)
+  b=ep_coef_b(x_val, y_val, n, try_a)
   diff=0
   # fazemos um cálculo semelhante ao da SQREG:
   for i in range(n):
@@ -178,7 +184,7 @@ def exp_error_for_a(x_val, y_val, n, try_a):
 def trial_to_reach_a(numtrial, x_val, y_val, n, try_a, step):
   eps=np.power(10.0, -12)
   a=try_a
-  b=coef_b(x_val, y_val, n, try_a)
+  b=ep_coef_b(x_val, y_val, n, try_a)
 
   for _ in range(numtrial):
     diff=exp_error_for_a(x_val, y_val, n, a)
