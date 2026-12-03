@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONTEXTO DOS DADOS // RELÓGIO DO COLAPSO POLAR</title>
+  <link rel="icon" type="image/png" href="./assets/Red_stylized_fist.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F4EFE6',
+            cardpaper: '#FBF8F1',
+            posterRed: '#D9381E',
+            starRed: '#C9191E',
+            goldYellow: '#F4C414',
+            ink: '#14110F',
+            forestGreen: '#1D6F3D'
+          },
+          fontFamily: {
+            poster: ['Anton', 'Oswald', 'sans-serif'],
+            editorial: ['Work Sans', 'sans-serif'],
+            mono: ['Space Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; border-radius: 0px !important; }
+    html { scroll-behavior: smooth; background-color: #F4EFE6; color: #14110F; }
+    body {
+      background-color: #F4EFE6; color: #14110F; font-family: 'Work Sans', sans-serif; overflow-x: hidden;
+      background-image: radial-gradient(rgba(20,17,15,0.08) 1px, transparent 0), radial-gradient(rgba(217,56,30,0.05) 1px, transparent 0);
+      background-size: 18px 18px, 36px 36px; background-position: 0 0, 9px 9px;
+    }
+    h1, h2, h3 { overflow-wrap: anywhere; }
+    .press-shadow { box-shadow: 5px 5px 0px #14110F; }
+    .press-shadow-lg { box-shadow: 6px 6px 0px #14110F; }
+    .ink-border { border: 3px solid #14110F; }
+    .stamp-btn { border: 3px solid #14110F; box-shadow: 4px 4px 0px #14110F; transition: transform .08s ease, box-shadow .08s ease, background-color .15s ease; }
+    .stamp-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0px #14110F; }
+    .stamp-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0px #14110F; }
+    .woodcut-stripe { background: repeating-linear-gradient(-45deg, #14110F, #14110F 8px, #F4C414 8px, #F4C414 16px); }
+    .woodcut-stripe-red { background: repeating-linear-gradient(-45deg, #D9381E, #D9381E 8px, #14110F 8px, #14110F 16px); }
+    .halftone-bg { background-image: radial-gradient(rgba(20, 17, 15, 0.18) 1.4px, transparent 0); background-size: 8px 8px; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #F4EFE6; border-left: 2px solid #14110F; }
+    ::-webkit-scrollbar-thumb { background: #14110F; }
+    ::-webkit-scrollbar-thumb:hover { background: #D9381E; }
+
+    /* Texto corrido e elementos de leitura */
+    .prosa { max-width: 110ch; margin-left: auto; margin-right: auto; font-size: 1.05rem; }
+    .prosa p, .prosa li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+    .prosa p { line-height: 1.7; margin: 0 0 1rem; }
+    .prosa h3 {
+      font-family: 'Anton', 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      margin: 2rem 0 .85rem;
+      width: fit-content;
+      max-width: 100%;
+      padding-bottom: .25rem;
+      border-bottom: 5px solid #C9191E;
+    }
+    .prosa h3:first-child { margin-top: 0; }
+    .prosa ul { list-style: square; padding-left: 1.4rem; margin: 0 0 1.25rem; }
+    .prosa li { line-height: 1.7; margin-bottom: .65rem; }
+    .prosa li strong { color: #14110F; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-posterRed selection:text-cardpaper">
+
+  <header class="border-b-[3px] border-ink bg-cardpaper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <h1 class="font-poster text-2xl sm:text-4xl text-ink uppercase tracking-tight leading-[1.2]">
+        CONTEXTO <span class="text-posterRed">DOS DADOS POLARES</span>
+      </h1>
+      <nav aria-label="Navegação" class="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase">
+        <a href="#panorama" class="px-2.5 py-1.5 bg-paper border-2 border-ink hover:bg-goldYellow transition-colors">PANORAMA</a>
+        <a href="#humanidade" class="px-2.5 py-1.5 bg-paper border-2 border-ink hover:bg-goldYellow transition-colors">HUMANIDADE</a>
+        <a href="#meio-ambiente" class="px-2.5 py-1.5 bg-paper border-2 border-ink hover:bg-goldYellow transition-colors">MEIO AMBIENTE</a>
+        <a href="#economia" class="px-2.5 py-1.5 bg-paper border-2 border-ink hover:bg-goldYellow transition-colors">ECONOMIA</a>
+        <a href="#referencias" class="px-2.5 py-1.5 bg-paper border-2 border-ink hover:bg-goldYellow transition-colors">REFERÊNCIAS</a>
+        <a href="./index.html" class="px-2.5 py-1.5 bg-goldYellow border-2 border-ink hover:bg-paper transition-colors">&larr; VOLTAR AO RELÓGIO</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-7">
+
+    <!-- ===================== PANORAMA & FONTE DOS DADOS ===================== -->
+    <section id="panorama" class="bg-cardpaper ink-border press-shadow-lg">
+      <div class="h-2.5 w-full woodcut-stripe-red border-b-[3px] border-ink"></div>
+      <div class="border-b-[3px] border-ink bg-paper px-5 py-4">
+        <span class="bg-posterRed text-cardpaper font-mono text-[11px] font-bold px-2 py-0.5 uppercase tracking-wider border border-ink">
+          FONTE &amp; ESCALA GLOBAL
+        </span>
+        <h2 class="font-poster text-2xl sm:text-3xl text-ink uppercase tracking-wide mt-2 leading-tight">
+          CONTEXTO DOS DADOS
+        </h2>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-6">
+        <!-- Cards de Destaque Numérico -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="bg-goldYellow ink-border press-shadow p-4 halftone-bg">
+            <span class="bg-ink text-goldYellow font-mono text-[10px] font-bold px-2 py-0.5 uppercase">RESERVA DE ÁGUA DOCE</span>
+            <p class="font-poster text-3xl sm:text-4xl text-ink mt-2 leading-none">~2/3 DO PLANETA</p>
+            <p class="font-mono text-xs font-bold text-ink mt-1.5">Potencial de elevar o mar em quase 70 metros</p>
+          </div>
+
+          <div class="bg-cardpaper ink-border press-shadow p-4">
+            <span class="bg-starRed text-cardpaper font-mono text-[10px] font-bold px-2 py-0.5 uppercase border border-ink">CONTRIBUIÇÃO DESDE 1993</span>
+            <p class="font-poster text-3xl sm:text-4xl text-starRed mt-2 leading-none">~1/3 DA ELEVAÇÃO</p>
+            <p class="font-mono text-xs font-bold text-ink mt-1.5">Do aumento médio global do nível do mar</p>
+          </div>
+
+          <div class="bg-ink text-cardpaper ink-border press-shadow p-4">
+            <span class="bg-forestGreen text-cardpaper font-mono text-[10px] font-bold px-2 py-0.5 uppercase border border-cardpaper/30">SATÉLITES NASA / JPL</span>
+            <p class="font-poster text-2xl sm:text-3xl text-goldYellow mt-2 leading-none">GRACE &amp; GRACE-FO</p>
+            <p class="font-mono text-xs text-cardpaper/90 mt-1.5">Solução RL06.3Mv4 Mascon em Gt (base abr/2002)</p>
+          </div>
+        </div>
+
+        <div class="prosa">
+          <p>
+            As camadas de gelo da Groenlândia e da Antártica armazenam cerca de dois terços de toda a água doce da Terra, volume suficiente para elevar o nível médio global do mar em quase <strong>70 metros</strong> caso derretessem por completo (Dasgupta et al., 2007). Elas estão perdendo gelo continuamente devido ao aquecimento da superfície terrestre e dos oceanos, e a água de degelo proveniente dessas duas calotas já é responsável por cerca de <strong>um terço do aumento médio global do nível do mar desde 1993</strong> (NASA, earth.gov).
+          </p>
+
+          <p>
+            Os dados analisados no projeto provêm das missões de satélite <strong>GRACE e GRACE-FO (NASA/JPL, solução RL06.3Mv4 Mascon)</strong>, que medem anomalias de massa em <strong>gigatoneladas (Gt)</strong> em relação a abril de 2002.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== IMPORTÂNCIA PARA A HUMANIDADE ===================== -->
+    <section id="humanidade" class="bg-cardpaper ink-border press-shadow-lg">
+      <div class="h-2.5 w-full woodcut-stripe border-b-[3px] border-ink"></div>
+      <div class="border-b-[3px] border-ink bg-paper px-5 py-4">
+        <span class="bg-ink text-goldYellow font-mono text-[11px] font-bold px-2 py-0.5 uppercase tracking-wider">
+          IMPACTO SOCIAL // IPCC SROCC (2019)
+        </span>
+        <h2 class="font-poster text-2xl sm:text-3xl text-ink uppercase tracking-wide mt-2 leading-tight">
+          IMPORTÂNCIA PARA A HUMANIDADE
+        </h2>
+      </div>
+
+      <div class="p-4 sm:p-6 prosa">
+        <p>
+          Todas as pessoas dependem, direta ou indiretamente, do oceano e da criosfera (IPCC, 2019). O oceano cobre <strong>71%</strong> da superfície e contém cerca de <strong>97%</strong> da água do planeta, enquanto geleiras e camadas de gelo cobrem cerca de <strong>10%</strong> da área terrestre.
+        </p>
+
+        <p>
+          Comunidades com estreita relação com ambientes costeiros, pequenas ilhas e regiões polares estão particularmente expostas às mudanças no oceano e na criosfera, como a elevação do nível do mar, eventos extremos costeiros e o recuo da criosfera. Algumas nações insulares provavelmente se tornarão inabitáveis, e mesmo populações que vivem longe da costa são atingidas por eventos climáticos extremos.
+        </p>
+
+        <div class="overflow-x-auto my-6 ink-border press-shadow">
+          <table class="w-full text-left border-collapse font-mono text-xs tabular-nums">
+            <thead class="bg-ink text-goldYellow uppercase border-b-3 border-ink">
+              <tr>
+                <th class="py-3 px-4 border-r border-cardpaper/20">População exposta</th>
+                <th class="py-3 px-4 border-r border-cardpaper/20">Dados do relatório (2019)</th>
+                <th class="py-3 px-4">Projeção para 2050</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y-2 divide-ink/20 bg-cardpaper">
+              <tr class="hover:bg-goldYellow/25">
+                <td class="py-3 px-4 border-r border-ink/20 font-bold text-ink">Zona costeira de baixa altitude</td>
+                <td class="py-3 px-4 border-r border-ink/20 text-ink">~680 milhões</td>
+                <td class="py-3 px-4 font-bold text-starRed">Mais de 1 bilhão</td>
+              </tr>
+              <tr class="bg-paper hover:bg-goldYellow/25">
+                <td class="py-3 px-4 border-r border-ink/20 font-bold text-ink">Regiões de alta montanha</td>
+                <td class="py-3 px-4 border-r border-ink/20 text-ink">~670 milhões</td>
+                <td class="py-3 px-4 font-bold text-ink">740 a 840 milhões</td>
+              </tr>
+              <tr class="hover:bg-goldYellow/25">
+                <td class="py-3 px-4 border-r border-ink/20 font-bold text-ink">Pequenos Estados Insulares em Desenvolvimento (SIDS)</td>
+                <td class="py-3 px-4 border-r border-ink/20 text-ink">65 milhões</td>
+                <td class="py-3 px-4 text-ink/60">—</td>
+              </tr>
+              <tr class="bg-paper hover:bg-goldYellow/25">
+                <td class="py-3 px-4 border-r border-ink/20 font-bold text-ink">Ártico</td>
+                <td class="py-3 px-4 border-r border-ink/20 text-ink">~4 milhões (10% indígenas)</td>
+                <td class="py-3 px-4 text-ink/60">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul>
+          <li><strong>Elevação do mar e água potável:</strong> no caso específico das calotas da Groenlândia e da Antártica, o principal vetor de impacto humano é a elevação do nível do mar somada a ressacas e inundações extremas, que também provocam <strong>intrusão salina</strong> em solos e aquíferos costeiros, comprometendo o abastecimento de água doce.</li>
+          <li><strong>Alimentação:</strong> no Ártico, mudanças na neve, no gelo de rios e lagos e no <em>permafrost</em> prejudicaram o pastoreio, a caça, a pesca e a coleta. No Himalaia Hindu Kush e nos Andes tropicais, o recuo das geleiras e a redução da neve causaram quedas localizadas na produção agrícola.</li>
+          <li><strong>Cultura e modo de vida:</strong> povos indígenas do Ártico perderam acesso a áreas tradicionais, e algumas comunidades costeiras já planejam realocação.</li>
+          <li><strong>Turismo e valores culturais:</strong> o declínio da neve e das geleiras prejudicou valores estéticos e culturais, o turismo e a recreação.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== IMPORTÂNCIA PARA O MEIO AMBIENTE ===================== -->
+    <section id="meio-ambiente" class="bg-cardpaper ink-border press-shadow-lg">
+      <div class="h-2.5 w-full woodcut-stripe-red border-b-[3px] border-ink"></div>
+      <div class="border-b-[3px] border-ink bg-paper px-5 py-4">
+        <span class="bg-forestGreen text-cardpaper font-mono text-[11px] font-bold px-2 py-0.5 uppercase tracking-wider border border-ink">
+          ECOSSISTEMAS &amp; CLIMA GLOBAL
+        </span>
+        <h2 class="font-poster text-2xl sm:text-3xl text-ink uppercase tracking-wide mt-2 leading-tight">
+          IMPORTÂNCIA PARA O MEIO AMBIENTE
+        </h2>
+      </div>
+
+      <div class="p-4 sm:p-6 prosa">
+        <p>
+          O derretimento eleva o nível do mar e pressiona ecossistemas costeiros e polares, somando-se ao aquecimento, à acidificação dos oceanos e à ação humana direta (IPCC, 2019).
+        </p>
+
+        <ul>
+          <li><strong>Zonas úmidas costeiras:</strong> quase <strong>50%</strong> foram perdidas nos últimos 100 anos devido à combinação de pressões humanas locais, elevação do mar, aquecimento e extremos climáticos. Até 2100, a projeção é de perda de <strong>20% a 90%</strong> das zonas úmidas costeiras atuais, conforme a elevação do mar e o local (IPCC, 2019).</li>
+          <li><strong>Habitats:</strong> a elevação do mar reduz habitats, desloca espécies e diminui a biodiversidade, além de fazer a água salgada avançar sobre estuários.</li>
+          <li><strong>Regiões polares:</strong> mamíferos marinhos e aves associados ao gelo perderam habitat com as alterações no gelo marinho.</li>
+          <li><strong>Circulação oceânica e efeito albedo:</strong> o despejo contínuo de água doce fria nos oceanos altera correntes reguladoras do clima global, e a redução da superfície branca de gelo diminui a reflexão da radiação solar (albedo), retroalimentando o aquecimento.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== IMPORTÂNCIA PARA A ECONOMIA ===================== -->
+    <section id="economia" class="bg-cardpaper ink-border press-shadow-lg">
+      <div class="h-2.5 w-full woodcut-stripe border-b-[3px] border-ink"></div>
+      <div class="border-b-[3px] border-ink bg-paper px-5 py-4">
+        <span class="bg-starRed text-cardpaper font-mono text-[11px] font-bold px-2 py-0.5 uppercase tracking-wider border border-ink">
+          DESIGUALDADE &amp; SUL GLOBAL
+        </span>
+        <h2 class="font-poster text-2xl sm:text-3xl text-ink uppercase tracking-wide mt-2 leading-tight">
+          IMPORTÂNCIA PARA A ECONOMIA
+        </h2>
+      </div>
+
+      <div class="p-4 sm:p-6 prosa">
+        <p>
+          A elevação do nível do mar ameaça terras agrícolas, cidades, infraestrutura costeira e o PIB, com impactos fortemente desiguais entre países, concentrando-se de forma mais severa sobre o Sul Global. Um estudo do Banco Mundial com <strong>84 países em desenvolvimento</strong> (Dasgupta et al., 2007) estimou os seguintes impactos:
+        </p>
+
+        <div class="overflow-x-auto my-6 ink-border press-shadow">
+          <table class="w-full text-left border-collapse font-mono text-xs tabular-nums">
+            <thead class="bg-ink text-goldYellow uppercase border-b-3 border-ink">
+              <tr>
+                <th class="py-3 px-4 border-r border-cardpaper/20">Impacto nos 84 países em desenvolvimento</th>
+                <th class="py-3 px-4 border-r border-cardpaper/20">Elevação de 1 m</th>
+                <th class="py-3 px-4">Elevação de 5 m</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y-2 divide-ink/20 bg-cardpaper">
+              <tr class="hover:bg-goldYellow/25">
+                <td class="py-3 px-4 border-r border-ink/20 font-bold text-ink">População afetada</td>
+                <td class="py-3 px-4 border-r border-ink/20 text-ink">~56 milhões (1,28%)</td>
+                <td class="py-3 px-4 font-bold text-starRed">~245 milhões (5,57%)</td>
+              </tr>
+              <tr class="bg-paper hover:bg-goldYellow/25">
+                <td class="py-3 px-4 border-r border-ink/20 font-bold text-ink">PIB afetado</td>
+                <td class="py-3 px-4 border-r border-ink/20 text-ink">1,30%</td>
+                <td class="py-3 px-4 font-bold text-starRed">6,05%</td>
+              </tr>
+              <tr class="hover:bg-goldYellow/25">
+                <td class="py-3 px-4 border-r border-ink/20 font-bold text-ink">Área agrícola afetada</td>
+                <td class="py-3 px-4 border-r border-ink/20 text-ink">0,39%</td>
+                <td class="py-3 px-4 font-bold text-ink">2,10%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul>
+          <li><strong>Infraestrutura e adaptação:</strong> o avanço do mar impõe prejuízos crescentes a portos, cadeias logísticas marítimas, imóveis costeiros e seguradoras, além de exigir investimentos bilionários em barreiras de proteção ou realocação planejada (OCDE, 2019).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== REFERÊNCIAS ===================== -->
+    <section id="referencias" class="bg-cardpaper ink-border press-shadow-lg">
+      <div class="h-2.5 w-full woodcut-stripe-red border-b-[3px] border-ink"></div>
+      <div class="border-b-[3px] border-ink bg-paper px-5 py-4">
+        <span class="bg-ink text-goldYellow font-mono text-[11px] font-bold px-2 py-0.5 uppercase tracking-wider">
+          FONTES CIENTÍFICAS
+        </span>
+        <h2 class="font-poster text-2xl sm:text-3xl text-ink uppercase tracking-wide mt-2 leading-tight">
+          REFERÊNCIAS
+        </h2>
+      </div>
+
+      <div class="p-4 sm:p-6 prosa">
+        <ul class="font-mono text-xs sm:text-sm space-y-3">
+          <li><strong>Dasgupta, S. et al. (2007).</strong> <em>The Impact of Sea Level Rise on Developing Countries: A Comparative Analysis</em>. World Bank Policy Research Working Paper 4136.</li>
+          <li><strong>IPCC (2019).</strong> <em>Special Report on the Ocean and Cryosphere in a Changing Climate (SROCC)</em>.</li>
+          <li><strong>NASA Sea Level Change Portal (earth.gov).</strong> <em>Vital Signs: Greenland Ice Sheet &amp; Antarctica</em>.</li>
+          <li><strong>OCDE (2019).</strong> <em>Responding to Rising Seas: OECD Country Approaches to Tackling Coastal Risks</em>.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t-4 border-ink bg-ink text-cardpaper mt-10">
+    <div class="h-2.5 w-full woodcut-stripe-red"></div>
+    <p class="px-4 py-6 text-center font-mono text-xs">Dados: GRACE / GRACE-FO JPL RL06.3Mv4 Mascon. Contextualização científica do projeto.</p>
+  </footer>
+
+</body>
+</html>
