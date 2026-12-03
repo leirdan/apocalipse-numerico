@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>METODOLOGIA // RELÓGIO DO COLAPSO POLAR</title>
+  <link rel="icon" type="image/png" href="./assets/Red_stylized_fist.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- KaTeX para renderizar as demonstrações -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F4EFE6', cardpaper: '#FBF8F1', posterRed: '#D9381E',
+            starRed: '#C9191E', goldYellow: '#F4C414', ink: '#14110F', forestGreen: '#1D6F3D'
+          },
+          fontFamily: {
+            poster: ['Anton', 'Oswald', 'sans-serif'],
+            editorial: ['Work Sans', 'sans-serif'],
+            mono: ['Space Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; border-radius: 0px !important; }
+    html { scroll-behavior: smooth; background-color: #F4EFE6; color: #14110F; }
+    body {
+      background-color: #F4EFE6; color: #14110F; font-family: 'Work Sans', sans-serif; overflow-x: hidden;
+      background-image: radial-gradient(rgba(20,17,15,0.08) 1px, transparent 0), radial-gradient(rgba(217,56,30,0.05) 1px, transparent 0);
+      background-size: 18px 18px, 36px 36px; background-position: 0 0, 9px 9px;
+    }
+    h1, h2, h3 { overflow-wrap: anywhere; }
+    .press-shadow { box-shadow: 5px 5px 0px #14110F; }
+    .press-shadow-lg { box-shadow: 6px 6px 0px #14110F; }
+    .ink-border { border: 3px solid #14110F; }
+    .stamp-btn { border: 3px solid #14110F; box-shadow: 4px 4px 0px #14110F; transition: transform .08s ease, box-shadow .08s ease, background-color .15s ease; }
+    .stamp-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0px #14110F; }
+    .stamp-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0px #14110F; }
+    .woodcut-stripe { background: repeating-linear-gradient(-45deg, #14110F, #14110F 8px, #F4C414 8px, #F4C414 16px); }
+    .woodcut-stripe-red { background: repeating-linear-gradient(-45deg, #D9381E, #D9381E 8px, #14110F 8px, #14110F 16px); }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #F4EFE6; border-left: 2px solid #14110F; }
+    ::-webkit-scrollbar-thumb { background: #14110F; }
+    ::-webkit-scrollbar-thumb:hover { background: #D9381E; }
+
+    /* Texto corrido: linhas curtas para leitura confortável */
+    .prosa { max-width: 110ch; margin-left: auto; margin-right: auto; font-size: 1.05rem; }
+    .prosa p, .prosa li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+    .prosa p { line-height: 1.7; margin: 0 0 1rem; }
+    .prosa h3 { font-family: 'Anton', 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: .02em; font-size: 1.5rem; line-height: 1.25; margin: 2rem 0 .75rem; width: fit-content; max-width: 100%; padding-bottom: .25rem; border-bottom: 5px solid #C9191E; }
+    .prosa h4 { font-family: 'Anton', 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: .02em; font-size: 1.2rem; margin: 1.75rem 0 .5rem; width: fit-content; max-width: 100%; padding-bottom: .2rem; border-bottom: 4px solid #C9191E; }
+    .prosa h5 { font-family: 'Space Mono', monospace; font-weight: 700; font-size: .85rem; margin: 1.5rem 0 .5rem; background: #F4C414; border: 2px solid #14110F; display: inline-block; padding: .1rem .5rem; }
+    .prosa ul { list-style: square; padding-left: 1.4rem; margin: 0 0 1rem; }
+    .prosa li { line-height: 1.7; margin-bottom: .6rem; }
+    .prosa hr { border: 0; border-top: 3px solid #14110F; width: 4rem; margin: 1.5rem 0 1rem; }
+    .formula { overflow-x: auto; margin: 0 0 1rem; padding: .75rem 1rem; background: #F4EFE6; border: 2px solid #14110F; }
+    .prosa p .katex { font-size: 1.05em; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-posterRed selection:text-cardpaper">
+
+  <header class="border-b-[3px] border-ink bg-cardpaper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <h1 class="font-poster text-2xl sm:text-4xl text-ink uppercase tracking-tight leading-[1.2]">METODOLOGIA <span class="text-posterRed">DO AJUSTE MMQ</span></h1>
+      <nav aria-label="Navegação" class="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase">
+        <a href="#analise" class="px-2.5 py-1.5 bg-paper border-2 border-ink hover:bg-goldYellow transition-colors">ANÁLISE</a>
+        <a href="#demonstracoes" class="px-2.5 py-1.5 bg-paper border-2 border-ink hover:bg-goldYellow transition-colors">DEMONSTRAÇÕES</a>
+        <a href="./graficos.html" class="px-2.5 py-1.5 bg-paper border-2 border-ink hover:bg-goldYellow transition-colors">MAIS GRÁFICOS</a>
+        <a href="./index.html" class="px-2.5 py-1.5 bg-goldYellow border-2 border-ink hover:bg-paper transition-colors">&larr; VOLTAR AO RELÓGIO</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-7">
+
+    <!-- ===================== ANÁLISE ===================== -->
+    <section id="analise" class="bg-cardpaper ink-border press-shadow-lg">
+      <div class="h-2.5 w-full woodcut-stripe-red border-b-[3px] border-ink"></div>
+      <div class="border-b-[3px] border-ink bg-paper px-5 py-4">
+        <span class="bg-posterRed text-cardpaper font-mono text-[11px] font-bold px-2 py-0.5 uppercase tracking-wider border border-ink">ANÁLISE</span>
+        <h2 class="font-poster text-2xl sm:text-3xl text-ink uppercase tracking-wide mt-2 leading-tight">R², ERRO MÉDIO ABSOLUTO E PREVISÕES DE CADA CURVA</h2>
+      </div>
+
+      <div class="p-4 sm:p-6 prosa">
+
+        <p>Este relatório compara as seis curvas ajustadas por MMQ (linear, logarítmica, quadrática, exponencial, geométrica e potência) às séries de massa da Antártica e da Groenlândia medidas pelos satélites GRACE e GRACE-FO entre abril de 2002 e setembro de 2026, com 261 medições mensais cada, em gigatoneladas (Gt) relativas a abril de 2002. Dois critérios avaliam o ajuste, ambos calculados em Gt sobre a série completa: o R², dado por 1 − SQRes/SQTot, que indica a fração da variação dos dados explicada pela curva (quanto mais perto de 1, melhor; valores negativos indicam um ajuste pior que a própria média), e o erro médio absoluto, que é a distância média, em Gt, entre a curva e cada medição.</p>
+
+        <h3>Qualidade do ajuste</h3>
+
+        <p>Na Antártica, a quadrática obteve o maior R² (0,9513) e o menor erro médio (176,3 Gt), seguida de perto pela linear (0,9479 e 178,5 Gt) e pela logarítmica (0,9387 e 198,0 Gt). A exponencial e a geométrica, que são a mesma curva escrita de duas formas, ficaram com R² de 0,8527 e erro de 313,9 Gt, e a potência foi a pior, com R² de 0,4063 e erro de 492,8 Gt. Na Groenlândia, a ordem se repete: quadrática (0,9919 e 136,3 Gt), linear (0,9866 e 178,7 Gt), logarítmica (0,9856 e 176,3 Gt), exponencial e geométrica (0,9051 e 513,3 Gt) e potência (0,6087 e 841,0 Gt).</p>
+
+        <p>Os dois critérios concordam quase totalmente, o que é esperado, já que ambos derivam dos erros de cada ponto; a única troca, entre linear e logarítmica no erro médio da Groenlândia, é mínima. Eles respondem, porém, a perguntas diferentes: o R² é relativo e sem unidade, enquanto o erro médio dá o tamanho do erro em Gt. Como a Groenlândia perdeu mais massa (cerca de 6.000 Gt, contra 2.500 Gt da Antártica), o mesmo erro pesa menos no seu R², e por isso valores de 0,95 e 0,99 correspondem a erros médios parecidos, entre 136 e 180 Gt nas três melhores curvas. Essas três diferem entre si em menos de 0,015 de R² e 45 Gt de erro médio, uma diferença próxima da incerteza das próprias medições (tipicamente de 23 a 35 Gt por mês, passando de 130 Gt nos primeiros meses), de modo que todas descrevem bem o período observado.</p>
+
+        <h3>Por que a potência tem R² menor</h3>
+
+        <p>A implementação da potência está correta: é a linearização usual do MMQ, em que y = b·tᵃ é transformada em ln(y) = a·ln t + ln b. Os coeficientes são obtidos minimizando o erro em ln(y), a curva é então convertida de volta para Gt e o R² é calculado em Gt, como nas demais curvas. O problema está na escolha dos coeficientes. Uma diferença em ln equivale a uma razão, ln(ŷ) − ln(y) = ln(ŷ/y), e mede portanto o erro relativo, que se torna enorme perto de zero. Como a série é uma anomalia relativa a abril de 2002, ela começa exatamente em 0, valor que o código substitui por 0,01 por não existir ln(0). Nesse ponto, a curva da Antártica vale 53,5 Gt: um erro pequeno em Gt, mas de 5.350 vezes em escala relativa. Sozinho, esse ponto responde por 37,8% da soma minimizada na Antártica e 71,7% na Groenlândia, e o MMQ, ao reduzi-lo, distorce a curva no restante da série. Retirando apenas esse ponto do ajuste, o R² da potência sobe para 0,5377 e 0,7391; retirando-o apenas do cálculo do R², muda cerca de 0,004, o que confirma que o efeito ocorre no ajuste, e não na avaliação. As outras curvas não sofrem esse efeito, porque nenhuma é ajustada em ln(y): a logarítmica aplica o ln apenas ao tempo, que nunca se aproxima de zero, e a exponencial e a geométrica são ajustadas minimizando o erro diretamente em Gt. Em datasets de exemplo, a mesma implementação costuma ter bom desempenho porque os valores são positivos, afastados de zero e seguem de fato uma lei de potência, situação em que minimizar o erro em ln(y) ou em y leva praticamente à mesma curva.</p>
+
+        <h3>Por que não usar o R² com os dados agrupados por ano</h3>
+
+        <p>Considerou-se também substituir as medições de cada ano por sua média, calculando o R² sobre 25 pontos em vez de 261. A alternativa não foi adotada por três razões. Primeiro, a média apaga a oscilação sazonal, que nenhuma curva tenta reproduzir, e com isso o R² sobe sem que o modelo melhore: a quadrática passa de 0,9513 para 0,9652 na Antártica com coeficientes praticamente iguais, o que torna os dois R² incomparáveis. Segundo, os anos não têm a mesma cobertura: há anos com 5 medições (2017 e 2018, na transição entre as missões), outros com 7, 9, 11 ou 12, e as lacunas caem em épocas diferentes do ano, de modo que cada média representa uma mistura distinta de estações, problema que nenhum corte por número mínimo de medições resolve sem arbitrariedade. Por fim, perde-se informação, e anos com poucos meses passam a ter o mesmo peso de anos completos.</p>
+
+        <h3>Estimativas futuras</h3>
+
+        <p>As previsões partem da última medição, de setembro de 2026: −2.492 Gt na Antártica e −6.086 Gt na Groenlândia. No curto prazo, as três curvas mais bem ajustadas concordam: em 2030, ficam a menos de 400 Gt umas das outras na Antártica e a menos de 800 Gt na Groenlândia. A partir daí, cada curva segue um comportamento próprio:</p>
+
+        <ul>
+          <li><strong>Linear:</strong> supõe que a perda continua no mesmo ritmo médio observado desde 2002, de cerca de 126 Gt por ano na Antártica e 255 Gt por ano na Groenlândia. É a projeção mais simples e não prevê aceleração nem desaceleração; em 2100, chega a cerca de −12 mil Gt na Antártica e −25 mil Gt na Groenlândia.</li>
+          <li><strong>Logarítmica:</strong> a perda continua, mas cada vez mais devagar, pois a curva se achata com o tempo. Em 2100, prevê cerca de metade da perda indicada pela linear.</li>
+          <li><strong>Quadrática:</strong> o coeficiente <code>a</code> é positivo nas duas regiões, o que faz a parábola reproduzir a desaceleração da perda vista nos dados mais recentes. Extrapolada, porém, ela atinge um ponto de mínimo, por volta de 2065 na Antártica e de 2056 na Groenlândia, e depois passa a prever que as calotas recuperam massa, voltando em 2100 a níveis próximos dos atuais. Esse comportamento decorre da forma da parábola, e não de alguma tendência presente nos dados.</li>
+          <li><strong>Exponencial e geométrica:</strong> por serem a mesma curva, fazem a mesma previsão, e crescem sem limite. Em 2100, preveem a perda de cerca de 1,6 milhão de Gt na Groenlândia, o equivalente a 60% de todo o manto de gelo, um resultado fisicamente implausível.</li>
+          <li><strong>Potência:</strong> também cresce sem limite, embora mais devagar que a exponencial no longo prazo; já em 2030 prevê cerca do dobro da perda indicada pelas três melhores curvas, coerente com seu ajuste ruim no período medido.</li>
+        </ul>
+
+        <h3>Conclusão</h3>
+
+        <p>A quadrática é o modelo que melhor se ajusta aos dados, nas duas regiões e pelos dois critérios, com R² de 0,9513 e erro médio de 176,3 Gt na Antártica e R² de 0,9919 e erro médio de 136,3 Gt na Groenlândia. Por ter três coeficientes, é a única curva capaz de acompanhar a mudança de ritmo da perda ao longo da série. Essa vantagem, contudo, vale para o período observado e para o curto prazo, até cerca de 2040, quando a quadrática ainda concorda com a linear e a logarítmica. Para horizontes mais longos, ela deve ser usada com cautela, pois passa a prever uma recuperação de massa que os dados não indicam; nesse caso, a linear, com o segundo melhor R² nas duas regiões, é a alternativa mais conservadora. A exponencial, a geométrica e a potência ficam descartadas, por ajustarem pior o período medido e produzirem previsões fora de qualquer escala plausível.</p>
+
+      </div>
+    </section>
+
+    <!-- ===================== DEMONSTRAÇÕES ===================== -->
+    <section id="demonstracoes" class="bg-cardpaper ink-border press-shadow-lg">
+      <div class="h-2.5 w-full woodcut-stripe border-b-[3px] border-ink"></div>
+      <div class="border-b-[3px] border-ink bg-paper px-5 py-4">
+        <span class="bg-ink text-goldYellow font-mono text-[11px] font-bold px-2 py-0.5 uppercase tracking-wider">DEMONSTRAÇÕES</span>
+        <h2 class="font-poster text-2xl sm:text-3xl text-ink uppercase tracking-wide mt-2 leading-tight">DE ONDE VÊM AS FÓRMULAS DOS AJUSTES</h2>
+      </div>
+
+      <div class="p-4 sm:p-6 prosa">
+
+        <h3>Aproximações não-lineares</h3>
+
+        <p>A seguir, formas alternativas de aproximação para dispersões de dados que não podem ser facilmente linearizados: são os casos em que é melhor ter uma função logarítmica, exponencial, geométrica ou de potência (polinômio). Usamos a versão com logaritmos natruais, somas e produtos, para que a função resultante seja mais simples de ser aplicada numa aproximação via linguagem de programação.</p>
+
+        <h4>Logarítmica</h4>
+
+        <p>Dada por $y=a\cdot \ln(x) + b$</p>
+
+        <h4>Exponencial</h4>
+
+        <div class="formula">$\begin{gathered}y=b\cdot e^{ax} \implies \\ \ln(y)=\ln(b)+ax \end{gathered}$</div>
+
+        <p>Seguem as demonstrações para  (a) fórmula de tentativa-e-erro para $b$ e de (b) obtenção direta dos valores de $a$ e de $\ln(|b|)$</p>
+
+        <h5>(a) fórmula de tentativa-e-erro</h5>
+
+        <p>A partir da linearização, temos:</p>
+
+        <p>$\ln(y)=\ln(b)+ax$ $\,\,\,\footnotesize(1)$.</p>
+
+        <p>Para aplicar na função de erro, precisamos comparar cada $y_i$ da disperção com o $y$ previsto (que é dado pela equação em $(1)$). Aplicaremos na função de erro $E(x_i)$: $y=e^{\ln(b)+ax_i}$. Logo:</p>
+
+        <div class="formula">$E(x_i)=\displaystyle\sum_{i=1}^n(y_i-f(x_i))²=\displaystyle\sum_{i=1}^n(y_i-e^{\ln(b)+ax_i})^2$</div>
+
+        <p>Nosso objetivo é encontrar $b$ em função de $a$. Consideraremos, sem perda de generalidade *, a derivada parcial em $b$, igualando a zero, para chegarmos ao mínimo de erro possível. Segue:</p>
+
+        <div class="formula">$\begin{gathered} \dfrac{\partial E(x_i)}{\partial b}=0 \implies \dfrac{\partial\left[\displaystyle\sum_{i=1}^n(y_i-e^{\ln(b)+ax_i})^2\right]}{\partial b} = 0 \implies \\  2\cdot\left[\displaystyle\sum_{i=1}^n\left[(y_i-e^{\ln(b)+ax_i})\cdot\left(\dfrac{1}{b}\cdot\left(-e^{\ln(b)+ax_i}\right)\right)\right]\right]=0 \implies \\ \cancel{2}\cdot\left[-\displaystyle\sum_{i=1}^ny_i\cdot \dfrac{1}{b} \cdot e^{\ln(b)+ax_i}+\displaystyle\sum_{i=1}^n\dfrac{1}{b}\cdot e^{2(\ln(b)+ax_i)}\right]=0 \implies \\ \cancel{\dfrac{1}{b}} \cdot \displaystyle\sum_{i=1}^ny_i\cdot e^{\ln(b)+ax_i}=\cancel{\dfrac{1}{b}}\displaystyle\sum_{i=1}^n e^{2(\ln(b)+ax_i)} \,\,\,\, \footnotesize{(2)}\end{gathered}$</div>
+
+        <p>Em (2), nós faremos uma modificação no valor do argumento do somatório, com base na função inversa da exponencial ($\ln$). Assim:</p>
+
+        <div class="formula">$\begin{gathered} \displaystyle\sum_{i=1}^ny_i\cdot b\cdot e^{ax_i}=\displaystyle\sum_{i=1}^n b^2 \cdot e^{2ax_i} \implies \\
+b\cdot \displaystyle\sum_{i=1}^ny_i \cdot e^{ax_i} = b²\cdot \displaystyle\sum_{i=1}^n e^{2ax_i} \implies \\ b=\dfrac{\displaystyle\sum_{i=1}^ny_i \cdot e^{ax_i}}{\displaystyle\sum_{i=1}^n e^{2ax_i}} \\
+\,\,\,\,\,\,\,\,\,\,\, \,\,\,\,\,\,\,\, \,\,\,\,\,\,\,\, \,\,\,\,\,\,\,\, \,\,\,\,\,\,\,\, \,\,\,\,\,\,\,\, \,\,\,\,\,\,\,\, \,\,\,\,\,\,\,\, \blacksquare \end{gathered}$</div>
+
+        <hr />
+
+        <p>* Podemos verificar isso ao tomar as derivadas em E(x_i) em $a$ e em $b$. Usamos um sistema de equações com as duas derivadas, aplicamos uma substituição e o somatório de x será apenas um fator que pode ser cancelado na fração final.</p>
+
+        <h5>(b) obtenção direta</h5>
+
+        <p>Agora, dependeremos do módulo dos valores: trabalharemos apenas com $\ln(y)=\ln(b)+ax$. Com isso, $y_i$ será tomado na função de erro $E$ por $\ln(|y_i|)$:</p>
+
+        <div class="formula">$E(x_i)=\displaystyle\sum_{i=1}^n(\ln(|y_i|)-\ln(f(x_i))²=\displaystyle\sum_{i=1}^n(\ln(|y_i|)-\ln(|b|)-ax))²$</div>
+
+        <p>Seguem as derivadas parciais</p>
+
+        <div class="formula">$\begin{gathered} \dfrac{\partial E(x_i)}{\partial a}=0 \implies \dfrac{\partial \left[\displaystyle\sum_{i=1}^n(\ln(|y_i|)-\ln(|b|)-ax_i))²\right]}{\partial b}=0 \implies \\  
+\cancel{2}\displaystyle\sum_{i=1}^n[(\ln(|y_i|)-\ln(|b|)-ax_i))\cdot(-x_i)]=0 \implies \\
+-\displaystyle\sum_{i=1}^n\ln(|y_i|)\cdot x_i + \ln(|b|) \cdot \displaystyle\sum_{i=1}^n x_i + a\cdot \displaystyle\sum_{i=1}^n x²_i=0 \implies \\
+\displaystyle\sum_{i=1}^n\ln(|y_i|)\cdot x_i = \ln(|b|) \cdot \displaystyle\sum_{i=1}^n x_i + a\cdot \displaystyle\sum_{i=1}^n x²_i \space\space\space\footnotesize(3) 
+\end{gathered}$</div>
+
+        <div class="formula">$\begin{gathered} \dfrac{\partial E(x_i)}{\partial b}=0 \implies \cancel{2}\displaystyle\sum_{i=1}^n\left[(\ln(|y_i|)-\ln(|b|)-ax_i))\cdot\left(-\dfrac{1}{b}\right)\right]=0 \implies\\ -\dfrac{1}{b}\displaystyle\sum_{i=1}^n \ln(|y_i|)+\dfrac{n\cdot\ln(|b|)}{b}+\dfrac{a}{b}\displaystyle\sum_{i=1}^nx_i=0 \implies \\ \dfrac{1}{b}\displaystyle\sum_{i=1}^n \ln(|y_i|)=\dfrac{n\cdot\ln(|b|)}{b}+\dfrac{a}{b}\displaystyle\sum_{i=1}^nx_i \implies \\ 
+\displaystyle\sum_{i=1}^n \ln(|y_i|)=n\cdot\ln(|b|)+a\displaystyle\sum_{i=1}^nx_i \,\,\,\,\, \footnotesize(4)\end{gathered}$</div>
+
+        <p>Retomaremos a equação $(3)$: vamos isolar $a$. Aplicaremos a fração obtida a seguir em $(4)$ para chegarmos no isolamento de $b$</p>
+
+        <div class="formula">$a=\dfrac{\displaystyle\sum_{i=1}^n\ln(|y_i|)\cdot x_i - \ln(|b|) \cdot \displaystyle\sum_{i=1}^n x_i  }{\displaystyle\sum_{i=1}^n x²_i} \,\,\,\,\,\,\,\,\,\,\,\, \footnotesize(5)$</div>
+
+        <p>Usaremos $(5)$ na igualdade em $(4)$:</p>
+
+        <div class="formula">$\begin{aligned}\displaystyle\sum_{i=1}^n x²_i \cdot \left(\displaystyle\sum_{i=1}^n \ln(|y_i|)\right) = \left(\displaystyle\sum_{i=1}^n x²_i \right)\cdot n \cdot \ln(|b|) + \left(\displaystyle\sum_{i=1}^n\ln(|y_i|)x_i - \ln(|b|)  \displaystyle\sum_{i=1}^n x_i  \right)\cdot\displaystyle\sum_{i=1}^n x_i \\ = \left(\displaystyle\sum_{i=1}^n x²_i\right) \cdot n \cdot \ln(|b|) + \left(\displaystyle\sum_{i=1}^n\ln(|y_i|)x_i\right)\displaystyle\sum_{i=1}^n x_i -\ln(|b|)\cdot\left(\displaystyle\sum_{i=1}^n x_i\right)² \\ = \left(\displaystyle\sum_{i=1}^n\ln(|y_i|)x_i\right)\displaystyle\sum_{i=1}^n x_i +\ln(|b|)\cdot \left( n \cdot \displaystyle\sum_{i=1}^n x²_i-\left(\displaystyle\sum_{i=1}^n x_i\right)²\right) \implies \\ \ln(|b|)=\dfrac{\displaystyle\sum_{i=1}^n x²_i \cdot \left(\displaystyle\sum_{i=1}^n \ln(|y_i|)\right)-\left(\displaystyle\sum_{i=1}^n\ln(|y_i|)x_i\right)\displaystyle\sum_{i=1}^n x_i}{n \cdot \displaystyle\sum_{i=1}^n x²_i-\left(\displaystyle\sum_{i=1}^n x_i\right)²} \\ \,\,\,\,\, \blacksquare \end{aligned}$</div>
+
+        <p>Já no caso de $a$: vamos, na equação $(4)$ isolar $n\cdot\ln(|b|)$. Para gerar esse produto, em $(3)$, multiplicaremos tudo por $n$. Segue:</p>
+
+        <div class="formula">$\begin{aligned}n\displaystyle\sum_{i=1}^n\ln(|y_i|)\cdot x_i = n\cdot\ln(|b|) \cdot \displaystyle\sum_{i=1}^n x_i + n\cdot a\cdot \displaystyle\sum_{i=1}^n x²_i \implies \\
+n\displaystyle\sum_{i=1}^n\ln(|y_i|)\cdot x_i =
+\left(\displaystyle\sum_{i=1}^n \ln(|y_i|)- a \displaystyle\sum_{i=1}^n x_i\right)\displaystyle\sum_{i=1}^n x_i + n \cdot a \cdot  \displaystyle\sum_{i=1}^n x²_i  \\
+= \left(\displaystyle\sum_{i=1}^n \ln(|y_i|)\right)\displaystyle\sum_{i=1}^n x_i-a\left(\displaystyle\sum_{i=1}^n x_i\right)²+n \cdot a \cdot  \displaystyle\sum_{i=1}^n x²_i \\ = \left(\displaystyle\sum_{i=1}^n \ln(|y_i|)\right)\displaystyle\sum_{i=1}^n x_i + a \cdot \left(n\cdot\displaystyle\sum_{i=1}^n x²_i-\left(\displaystyle\sum_{i=1}^n x_i\right)²\right) \implies \\ a=\dfrac{n\displaystyle\sum_{i=1}^n\ln(|y_i|)\cdot x_i-\left(\displaystyle\sum_{i=1}^n \ln(|y_i|)\right)\displaystyle\sum_{i=1}^n x_i}{n\cdot\displaystyle\sum_{i=1}^n x²_i-\left(\displaystyle\sum_{i=1}^n x_i\right)²} \\ \,\,\, \blacksquare \end{aligned}$</div>
+
+        <h4>Geométrica</h4>
+
+        <div class="formula">$\begin{aligned} y=b\cdot a^x \implies \\ \ln(y) = \ln(b) + x\cdot\ln(a) \end{aligned}$</div>
+
+        <h4>Potência</h4>
+
+        <div class="formula">$\begin{aligned} y=b\cdot x^a \implies \\ \ln(y)=\ln(b)+a\cdot\ln(x) \end{aligned}$</div>
+
+        <div class="formula">$\begin{gathered}\cancel{2}\cdot\left[\displaystyle\sum_{i=1}^n\left[(y_i-e^{\ln(b)+ax_i})\cdot\left(x_i\cdot\left(-e^{\ln(b)+ax_i}\right)\right)\right]\right]=0 \implies \\ 
+\space\space\space\space\space\space \space\space\space\space- \displaystyle\sum_{i=1}^ny_i\cdot x_i \cdot e^{\ln(b)+ax_i} + \displaystyle\sum_{i=1}^n x_i\cdot e^{2(\ln(b)+ax_i)}= 0 \implies  \\ \displaystyle\sum_{i=1}^ny_i\cdot x_i \cdot b \cdot e^{ax_i} = \displaystyle\sum_{i=1}^n x_i\cdot b² \cdot e^{2ax_i} \implies
+\end{gathered}$</div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t-4 border-ink bg-ink text-cardpaper mt-10">
+    <div class="h-2.5 w-full woodcut-stripe-red"></div>
+    <p class="px-4 py-6 text-center font-mono text-xs">Dados: GRACE / GRACE-FO JPL RL06.3Mv4 Mascon. Ajustes calculados em Python pela equipe.</p>
+  </footer>
+
+  <script>
+    window.addEventListener('load', function () {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false,
+        strict: false
+      });
+    });
+  </script>
+</body>
+</html>

@@ -55,7 +55,7 @@
       --forest-green: #1D6F3D;
     }
 
-    * {
+  * {
       box-sizing: border-box;
       border-radius: 0px !important; /* Cortes retos de guilhotina e prensa gráfica */
     }
@@ -250,6 +250,9 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #D9381E;
     }
+
+    /* Texto corrido justificado */
+    .justificado { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-posterRed selection:text-cardpaper">
@@ -326,7 +329,7 @@
       <!-- Links Rápidos & Ações -->
       <nav aria-label="Navegação rápida" class="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold uppercase">
         <a href="#relogio-dia-x" class="px-2.5 py-1.5 bg-paper border-2 border-ink hover:bg-goldYellow transition-colors">
-01. RELÓGIO
+1. RELÓGIO
         </a>
         <a href="#manifesto-degelo" class="px-2.5 py-1.5 bg-paper border-2 border-ink hover:bg-goldYellow transition-colors">
 02. MANIFESTO
@@ -339,6 +342,9 @@
         </a>
         <a href="./graficos.html" class="px-2.5 py-1.5 bg-goldYellow border-2 border-ink hover:bg-paper transition-colors">
 05. MAIS GRÁFICOS
+        </a>
+        <a href="./metodologia.html" class="px-2.5 py-1.5 bg-goldYellow border-2 border-ink hover:bg-paper transition-colors">
+06. METODOLOGIA
         </a>
       </nav>
     </div>
@@ -429,31 +435,31 @@
         <!-- 4 Cards Enxutos de Telemetria na Base Compacta do Hero -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
           <!-- (a) Data Crítica / Dia X -->
-          <div class="bg-cardpaper ink-border p-2.5 shadow-[3px_3px_0px_#14110F] flex flex-col justify-between">
+          <div class="bg-cardpaper ink-border p-2.5 shadow-[3px_3px_0px_#14110F] flex flex-col items-center text-center">
             <span class="font-mono text-[10px] font-bold uppercase text-posterRed">
               (A) DATA CRÍTICA // DIA X
             </span>
-            <p id="card-dia-x" class="font-poster text-lg sm:text-xl text-ink uppercase tracking-wide leading-tight my-1">
+            <p id="card-dia-x" class="flex-1 flex items-center justify-center font-poster text-lg sm:text-xl text-ink uppercase tracking-wide leading-tight">
               —
             </p>
           </div>
 
           <!-- (b) Variável Monitorada -->
-          <div class="bg-cardpaper ink-border p-2.5 shadow-[3px_3px_0px_#14110F] flex flex-col justify-between">
+          <div class="bg-cardpaper ink-border p-2.5 shadow-[3px_3px_0px_#14110F] flex flex-col items-center text-center">
             <span class="font-mono text-[10px] font-bold uppercase text-forestGreen">
               (B) VARIÁVEL MONITORADA
             </span>
-            <p id="card-variable" class="font-editorial font-bold text-xs sm:text-sm text-ink leading-snug my-1">
+            <p id="card-variable" class="flex-1 flex items-center justify-center font-editorial font-bold text-xs sm:text-sm text-ink leading-snug">
               Variação de massa da Groenlândia (Gt)
             </p>
           </div>
 
           <!-- (c) Limiar Crítico -->
-          <div class="bg-goldYellow ink-border p-2.5 shadow-[3px_3px_0px_#14110F] flex flex-col justify-between">
+          <div class="bg-goldYellow ink-border p-2.5 shadow-[3px_3px_0px_#14110F] flex flex-col items-center text-center">
             <span class="font-mono text-[10px] font-bold uppercase text-ink">
               (C) LIMIAR CRÍTICO DE COLAPSO
             </span>
-            <p id="card-threshold" class="font-poster text-xl sm:text-2xl text-starRed tabular-nums leading-tight my-1">
+            <p id="card-threshold" class="flex-1 flex items-center justify-center font-poster text-xl sm:text-2xl text-starRed tabular-nums leading-tight">
               —
             </p>
           </div>
@@ -470,16 +476,34 @@
 
       <!-- Cabeçalho do Manifesto -->
       <div class="bg-cardpaper px-5 sm:px-7 py-5 border-b-3 border-ink">
-        <div>
-          <span class="bg-starRed text-cardpaper font-mono text-[11px] font-bold px-2.5 py-0.5 uppercase tracking-widest border-2 border-ink inline-block mb-4 sticker-tilt-left">
-            &#9733; UM MANIFESTO DA EQUIPE ECOLOGIA COM LUTA DE CLASSE
-          </span>
-          <h2 id="manifesto-heading" class="font-poster text-ink uppercase tracking-tight leading-[1.3] sm:whitespace-nowrap" style="font-size:clamp(2rem,5.2vw,3.75rem)">
-            <span class="sr-only">Manifesto pelo </span>Congelem o <span class="bg-goldYellow px-2 border-2 border-ink">lucro</span>, não as <span class="text-starRed">calotas</span>
-          </h2>
-          <p class="mt-4 inline-block border-l-8 border-starRed pl-3 font-poster text-lg sm:text-2xl text-ink/90 uppercase tracking-wide leading-snug">
-            O degelo polar e a luta do Sul Global
-          </p>
+        <div class="flex items-center justify-between gap-6">
+          <div class="min-w-0">
+            <span class="bg-starRed text-cardpaper font-mono text-[11px] font-bold px-2.5 py-0.5 uppercase tracking-widest border-2 border-ink inline-block mb-4 sticker-tilt-left">
+              &#9733; UM MANIFESTO DA EQUIPE ECOLOGIA COM LUTA DE CLASSE
+            </span>
+            <h2 id="manifesto-heading" class="font-poster text-ink uppercase tracking-tight leading-[1.3] sm:whitespace-nowrap" style="font-size:clamp(2rem,5.2vw,3.75rem)">
+              <span class="sr-only">Manifesto pelo </span>Congelem o <span class="bg-goldYellow px-2 border-2 border-ink">lucro</span>, não as <span class="text-starRed">calotas</span>
+            </h2>
+            <p class="mt-4 inline-block border-l-8 border-starRed pl-3 font-poster text-lg sm:text-2xl text-ink/90 uppercase tracking-wide leading-snug">
+              O degelo polar e a luta do Sul Global
+            </p>
+          </div>
+
+          <!-- Carimbo decorativo (só em telas largas) -->
+          <div class="hidden xl:flex shrink-0 flex-col items-center gap-2 bg-goldYellow halftone-bg ink-border press-shadow p-3 sticker-tilt-right" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="w-16 h-16">
+              <polygon
+                points="60,4 74,42 115,43 82,67 94,107 60,83 26,107 38,67 5,43 46,42"
+                fill="#C9191E"
+                stroke="#14110F"
+                stroke-width="3.2"
+                stroke-linejoin="miter"
+              />
+            </svg>
+            <span class="bg-ink text-goldYellow font-mono text-[10px] font-bold px-2 py-0.5 uppercase tracking-widest">
+              EMERGÊNCIA CLIMÁTICA
+            </span>
+          </div>
         </div>
       </div>
 
@@ -517,7 +541,7 @@
               &ldquo;QUANDO O GELO POLAR DERRETE PARA ALIMENTAR OS MONOPÓLIOS FÓSSEIS, SÃO AS <span class="bg-starRed text-cardpaper px-1.5 py-0.2 border border-ink">PERIFERIAS COSTEIRAS</span> DO SUL GLOBAL QUE AFUNDAM PRIMEIRO!&rdquo;
             </blockquote>
 
-            <p class="font-editorial font-medium text-xs sm:text-sm text-ink/90 mt-3 leading-relaxed">
+            <p class="justificado font-editorial font-medium text-xs sm:text-sm text-ink/90 mt-3 leading-relaxed">
               O gelo continental que a Antártica e a Groenlândia perdem vira água no oceano e eleva o nível do mar sobre manguezais, palafitas e cidades litorâneas do Brasil.
             </p>
           </div>
@@ -546,7 +570,7 @@
             <div class="inline-block bg-ink text-goldYellow font-poster text-base sm:text-lg uppercase tracking-wider px-3 py-1.5 mb-3 leading-tight sticker-tilt-left">
               <span id="manifesto-title-1">01 // O APOCALIPSE NUMÉRICO JÁ CHEGOU</span>
             </div>
-            <p id="manifesto-body-1" class="font-editorial text-sm sm:text-base text-ink leading-relaxed">
+            <p id="manifesto-body-1" class="justificado font-editorial text-sm sm:text-base text-ink leading-relaxed">
               <!-- Preenchido via JS com interpolação dinâmica -->
             </p>
           </article>
@@ -556,7 +580,7 @@
             <div class="inline-block bg-starRed text-cardpaper border-2 border-ink font-poster text-base sm:text-lg uppercase tracking-wider px-3 py-1.5 mb-3 leading-tight sticker-tilt-right">
               <span id="manifesto-title-2">02 // A MASSA POLAR ESTÁ DIMINUINDO</span>
             </div>
-            <p id="manifesto-body-2" class="font-editorial text-sm sm:text-base text-ink leading-relaxed">
+            <p id="manifesto-body-2" class="justificado font-editorial text-sm sm:text-base text-ink leading-relaxed">
               <!-- Preenchido via JS com interpolação dinâmica -->
             </p>
           </article>
@@ -566,7 +590,7 @@
             <div class="inline-block bg-forestGreen text-cardpaper border-2 border-ink font-poster text-base sm:text-lg uppercase tracking-wider px-3 py-1.5 mb-3 leading-tight sticker-tilt-left">
               <span id="manifesto-title-3">03 // A TRANSIÇÃO ENERGÉTICA PASSA PELA LUTA DE CLASSES</span>
             </div>
-            <p id="manifesto-body-3" class="font-editorial text-sm sm:text-base text-ink leading-relaxed">
+            <p id="manifesto-body-3" class="justificado font-editorial text-sm sm:text-base text-ink leading-relaxed">
               <!-- Preenchido via JS com interpolação dinâmica -->
             </p>
           </article>
@@ -925,7 +949,7 @@
         <h4 class="font-mono text-xs font-bold text-goldYellow uppercase tracking-wider mb-1.5">
           Dados do Trabalho
         </h4>
-        <p class="font-mono text-xs text-cardpaper/80 leading-relaxed">
+        <p class="justificado font-mono text-xs text-cardpaper/80 leading-relaxed">
           Esse manifesto e suas medições foram feitos na terceira unidade da disciplina de <span class="text-cardpaper font-bold">Cálculo Numérico</span>, lecionada pelo professor <span class="text-cardpaper font-bold">Matheus Menezes</span>.
         </p>
       </div>

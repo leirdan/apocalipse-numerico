@@ -8,7 +8,7 @@ const MODELO_PADRAO = 'quadratica';
  */
 const DEFAULT_MANIFESTO = {
   institution: 'UFRN • DIMAp',
-  team: 'Integrante 1, Integrante 2, Integrante 3, Integrante 4 e Integrante 5',
+  team: 'Alexandre Ribeiro Nunes Filho, André Lucas Gonçalves Gomes, Andriel Vinicius de Medeiros Fernandes, Maria Paz Marcato, Raoni Marti Silvestre Silva, Rhyan Victor Rocha Mender, Thiago Freire Cavalcante e Jefferson Tafarel Fernandes Rocha',
   title1: '01 // O APOCALIPSE NUMÉRICO JÁ CHEGOU',
   body1: 'Estamos em um apocalipse numérico. Já se foi o tempo de apenas diminuir as emissões de carbono para nos mantermos: devido à displicência global com o meio ambiente — em especial do capitalismo de primeiro mundo — já sofremos com o futuro que nos foi alertado décadas atrás. Todo ano é o ano mais quente dos últimos 200 anos, sempre prestes a ser superado pelo próximo. Em vez de focar nossos esforços enquanto humanidade para descarbonizar o mundo, temos Elon Musk inventando carros que dão mortal e centenas de datacenters sendo construídos para alimentar a bolha da IA. Mais uma vez, é mais fácil vislumbrar o fim do mundo do que o fim do capitalismo. A natureza sempre deu seus sinais, os dados também — e agora temos que lidar com o super El Niño, mais uma prova do nosso fracasso.',
   title2: '02 // A MASSA POLAR ESTÁ DIMINUINDO',
