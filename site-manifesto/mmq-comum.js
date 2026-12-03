@@ -150,10 +150,10 @@ function buildModel(rows, coef, modeloId, criticalLimit) {
   // Variação estimada no último ano medido (Gt/ano)
   const annualRate = evalFn(tMaxObs) - evalFn(tMaxObs - 1);
 
-  // Recorte do gráfico: até um pouco depois do Dia X (ou até 2100 se não cruzar)
+  // Recorte do gráfico: até um pouco depois do Dia X (ou até o fim do CSV, 2070, se não cruzar)
   const endT = isFinite(tCrit)
     ? Math.min(lastT, Math.max(tMaxObs + 10, Math.ceil(tCrit) + 5))
-    : Math.min(lastT, 2100);
+    : lastT;
 
   const series = pts
     .filter(p => p.t <= endT)

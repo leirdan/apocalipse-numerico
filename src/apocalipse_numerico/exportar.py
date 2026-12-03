@@ -16,7 +16,7 @@ from apocalipse_numerico.mmq import r2, sq_res
 PASTA_SITE_DADOS = Path(__file__).resolve().parents[2] / "site-manifesto" / "data"
 
 # Até que ano o site mostra a previsão de cada modelo
-ANO_FIM_PREVISAO = 2200
+ANO_FIM_PREVISAO = 2070
 
 
 def anos_previsao(ultimo_ano: float) -> np.ndarray:

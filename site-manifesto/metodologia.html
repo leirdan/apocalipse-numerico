@@ -114,11 +114,11 @@
         <p>As previsões partem da última medição, de setembro de 2026: −2.492 Gt na Antártica e −6.086 Gt na Groenlândia. No curto prazo, as três curvas mais bem ajustadas concordam: em 2030, ficam a menos de 400 Gt umas das outras na Antártica e a menos de 800 Gt na Groenlândia. A partir daí, cada curva segue um comportamento próprio:</p>
 
         <ul>
-          <li><strong>Linear:</strong> supõe que a perda continua no mesmo ritmo médio observado desde 2002, de cerca de 126 Gt por ano na Antártica e 255 Gt por ano na Groenlândia. É a projeção mais simples e não prevê aceleração nem desaceleração; em 2100, chega a cerca de −12 mil Gt na Antártica e −25 mil Gt na Groenlândia.</li>
-          <li><strong>Logarítmica:</strong> a perda continua, mas cada vez mais devagar, pois a curva se achata com o tempo. Em 2100, prevê cerca de metade da perda indicada pela linear.</li>
-          <li><strong>Quadrática:</strong> o coeficiente <code>a</code> é positivo nas duas regiões, o que faz a parábola reproduzir a desaceleração da perda vista nos dados mais recentes. Extrapolada, porém, ela atinge um ponto de mínimo, por volta de 2065 na Antártica e de 2056 na Groenlândia, e depois passa a prever que as calotas recuperam massa, voltando em 2100 a níveis próximos dos atuais. Esse comportamento decorre da forma da parábola, e não de alguma tendência presente nos dados.</li>
-          <li><strong>Exponencial e geométrica:</strong> por serem a mesma curva, fazem a mesma previsão, e crescem sem limite. Em 2100, preveem a perda de cerca de 1,6 milhão de Gt na Groenlândia, o equivalente a 60% de todo o manto de gelo, um resultado fisicamente implausível.</li>
-          <li><strong>Potência:</strong> também cresce sem limite, embora mais devagar que a exponencial no longo prazo; já em 2030 prevê cerca do dobro da perda indicada pelas três melhores curvas, coerente com seu ajuste ruim no período medido.</li>
+          <li><strong>Linear:</strong> supõe que a perda continua no mesmo ritmo médio observado desde 2002, de cerca de 126 Gt por ano na Antártica e 255 Gt por ano na Groenlândia. É a projeção mais simples e não prevê aceleração nem desaceleração; em 2070, chega a cerca de −8,3 mil Gt na Antártica e −17,3 mil Gt na Groenlândia.</li>
+          <li><strong>Logarítmica:</strong> a perda continua, mas cada vez mais devagar, pois a curva se achata com o tempo. Em 2070, prevê cerca de 60% da perda indicada pela linear.</li>
+          <li><strong>Quadrática:</strong> o coeficiente <code>a</code> é positivo nas duas regiões, o que faz a parábola reproduzir a desaceleração da perda vista nos dados mais recentes. Extrapolada, porém, ela atinge um ponto de mínimo, por volta de 2065 na Antártica e de 2056 na Groenlândia, e depois passa a prever que as calotas recuperam massa: em 2070, a Groenlândia já teria recuperado cerca de 630 Gt em relação ao mínimo. Esse comportamento decorre da forma da parábola, e não de alguma tendência presente nos dados.</li>
+          <li><strong>Exponencial e geométrica:</strong> por serem a mesma curva, fazem a mesma previsão, e crescem sem limite. Em 2070, preveem a perda de cerca de 170 mil Gt na Groenlândia, quase 28 vezes tudo o que foi perdido entre 2002 e 2026, um resultado fisicamente implausível.</li>
+          <li><strong>Potência:</strong> também cresce sem limite e, em 2070, passa de 120 mil Gt de perda nas duas regiões; já em 2030 prevê cerca do dobro da perda indicada pelas três melhores curvas, coerente com seu ajuste ruim no período medido.</li>
         </ul>
 
         <h3>Conclusão</h3>
@@ -137,6 +137,38 @@
       </div>
 
       <div class="p-4 sm:p-6 prosa">
+
+        <h3>Aproximações polinomiais: linear e quadrática</h3>
+
+        <p>Antes das formas não-lineares, mostramos como chegar nos coeficientes $a$, $b$ e $c$ dos dois ajustes polinomiais. Nos dois casos, a função de erro é a soma dos quadrados das diferenças entre cada $y_i$ da dispersão e o $y$ previsto, e o mínimo é encontrado igualando a zero as derivadas parciais em cada coeficiente.</p>
+
+        <h4>Linear</h4>
+
+        <p>Dada por $y=ax+b$. Aplicando na função de erro:</p>
+
+        <div class="formula">$E(a,b)=\displaystyle\sum_{i=1}^n(y_i-ax_i-b)^2$</div>
+
+        <p>Seguem as derivadas parciais, igualadas a zero:</p>
+
+        <div class="formula">$\begin{gathered} \dfrac{\partial E}{\partial a}=0 \implies \cancel{2}\displaystyle\sum_{i=1}^n\left[(y_i-ax_i-b)\cdot(-x_i)\right]=0 \implies a\displaystyle\sum_{i=1}^n x_i^2+b\displaystyle\sum_{i=1}^n x_i=\displaystyle\sum_{i=1}^n x_iy_i \,\,\,\,\footnotesize(1) \\ \dfrac{\partial E}{\partial b}=0 \implies \cancel{2}\displaystyle\sum_{i=1}^n\left[(y_i-ax_i-b)\cdot(-1)\right]=0 \implies a\displaystyle\sum_{i=1}^n x_i+n\cdot b=\displaystyle\sum_{i=1}^n y_i \,\,\,\,\footnotesize(2) \end{gathered}$</div>
+
+        <p>De $(2)$, isolamos $b$ e aplicamos em $(1)$. Multiplicando tudo por $n$, chegamos em:</p>
+
+        <div class="formula">$\begin{gathered} b=\dfrac{\displaystyle\sum_{i=1}^n y_i-a\displaystyle\sum_{i=1}^n x_i}{n} \implies a\left(n\displaystyle\sum_{i=1}^n x_i^2-\left(\displaystyle\sum_{i=1}^n x_i\right)^2\right)=n\displaystyle\sum_{i=1}^n x_iy_i-\displaystyle\sum_{i=1}^n x_i\displaystyle\sum_{i=1}^n y_i \implies \\ a=\dfrac{n\displaystyle\sum_{i=1}^n x_iy_i-\displaystyle\sum_{i=1}^n x_i\displaystyle\sum_{i=1}^n y_i}{n\displaystyle\sum_{i=1}^n x_i^2-\left(\displaystyle\sum_{i=1}^n x_i\right)^2} \,\,\,\,\,\,\,\, b=\dfrac{\displaystyle\sum_{i=1}^n x_i^2\displaystyle\sum_{i=1}^n y_i-\displaystyle\sum_{i=1}^n x_i\displaystyle\sum_{i=1}^n x_iy_i}{n\displaystyle\sum_{i=1}^n x_i^2-\left(\displaystyle\sum_{i=1}^n x_i\right)^2} \\ \,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\,\, \blacksquare \end{gathered}$</div>
+
+        <p>A logarítmica usa exatamente essas fórmulas, trocando $x_i$ por $\ln(x_i)$.</p>
+
+        <h4>Quadrática</h4>
+
+        <p>Dada por $y=ax^2+bx+c$. A função de erro passa a ter três coeficientes:</p>
+
+        <div class="formula">$E(a,b,c)=\displaystyle\sum_{i=1}^n(y_i-ax_i^2-bx_i-c)^2$</div>
+
+        <p>Derivando em $a$, $b$ e $c$ e igualando a zero, cada derivada traz o fator $-x_i^2$, $-x_i$ ou $-1$, respectivamente. Distribuindo os somatórios, obtemos o sistema normal:</p>
+
+        <div class="formula">$\begin{cases} a\displaystyle\sum x_i^4+b\displaystyle\sum x_i^3+c\displaystyle\sum x_i^2=\displaystyle\sum x_i^2y_i \\ a\displaystyle\sum x_i^3+b\displaystyle\sum x_i^2+c\displaystyle\sum x_i=\displaystyle\sum x_iy_i \\ a\displaystyle\sum x_i^2+b\displaystyle\sum x_i+c\cdot n=\displaystyle\sum y_i \end{cases} \,\,\,\,\footnotesize(3)$</div>
+
+        <p>Aqui não isolamos os coeficientes à mão: $(3)$ é um sistema linear $3\times 3$ nas incógnitas $a$, $b$ e $c$, que resolvemos por eliminação de Gauss com retrossubstituição (implementadas em <code>sistemas_lineares.py</code>). $\blacksquare$</p>
 
         <h3>Aproximações não-lineares</h3>
 
