@@ -20,3 +20,13 @@ uv run main                       # ou: .venv/Scripts/python -m apocalipse_numer
 .venv/Scripts/python -m apocalipse_numerico.backtest.tabelas
 .venv/Scripts/python -m apocalipse_numerico.backtest.graficos
 ```
+
+## Lista de integrantes e tarefas
+- Alexandre Ribeiro Nunes Filho: implementação de análises e testes dos modelos, apresentação
+- André Lucas Gonçalves Gomes: site, apresentação
+- Andriel Vinicius de Medeiros Fernandes: implementação do MMQ, análise de curvas, apresentação
+- Jefferson Tafarel Fernandes Rocha: demonstração e implementação dos coeficientes exponenciais e de potência
+- Maria Paz Marcato: site, apresentação
+- Raoni Marti Silvestre Silva: manifesto, apresentação
+- Rhyan Victor Rocha Mender: complemento, apresentação
+- Thiago Freire Cavalcante: contexto, apresentação
